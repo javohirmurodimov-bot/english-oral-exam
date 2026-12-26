@@ -73,3 +73,5 @@ audio{width:100%;height:44px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .key.okk{display:inline-flex;align-items:center;gap:6px;background:var(--ok-bg);color:var(--ok)}.key.okk svg{width:16px;height:16px;stroke-width:3}
 [data-theme=dark] .ticket{--pri:#11505d;--pri-ink:#effafc}
+/* ovoz tanlash */
+.hear{background:var(--pri-soft);color:var(--pri)}.hear span{line-height:0}.hear .s,.hear[data-speaking] .p{display:none}.hear[data-speaking]{background:var(--pri);color:var(--pri-ink)}.hear[data-speaking] .s{display:inline}.vo{min-height:66px}

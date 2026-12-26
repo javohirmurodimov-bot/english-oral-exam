@@ -14,7 +14,7 @@ const I = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
 let toastT; function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2600); }
 
 /* ================= Xotira ================= */
-const KEY = 'oral-exam-v1', DEF = { set: { theme: 'auto', voice: '', rate: 0.9, speak: true, sound: true, readAns: false, uzMode: '', nq: 2, nw: 4, nx: 1, timer: 0, fb: 'now', weak: true, showUz: true }, known: {}, stat: {}, hist: [], sess: null };
+const KEY = 'oral-exam-v1', DEF = { set: { theme: 'auto', vo: '', rate: 0.9, speak: true, sound: true, readAns: false, uzMode: '', nq: 2, nw: 4, nx: 1, timer: 0, fb: 'now', weak: true, showUz: true }, known: {}, stat: {}, hist: [], sess: null };
 let mem = null;
 function load() { try { mem = JSON.parse(localStorage.getItem(KEY)); } catch (e) { mem = null; } mem = Object.assign({}, DEF, mem || {}); mem.set = Object.assign({}, DEF.set, mem.set); }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) { } }
@@ -44,15 +44,35 @@ let AC; function beep(kind) {
     const seq = { start: [[660, 0]], stop: [[440, 0]], good: [[523, 0], [659, .11], [784, .22]], bad: [[330, 0], [262, .16]], low: [[880, 0]] }[kind];
     for (const [f, d] of seq) { const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + d; o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.14, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .18); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + .2); } } catch (e) { } }
 
-/* ================= O'qib berish (inglizcha) ================= */
-const TTS = { on: false, tok: 0, keep: [], voices() { return canTTS ? speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)) : []; },
-  pick() { const v = this.voices(); return v.find(x => x.voiceURI === S.voice) || v.find(x => /Google UK English Female|Google US English|Samantha|Daniel|Aria|Jenny|Sonia/i.test(x.name)) || v.find(x => /en[-_](GB|US)/i.test(x.lang)) || v[0]; },
-  stop() { this.tok++; this.on = false; if (canTTS) speechSynthesis.cancel(); $$('.say').forEach(e => e.classList.remove('say')); $$('[data-speaking]').forEach(b => { b.removeAttribute('data-speaking'); }); },
-  play(list, onI, done) { if (!canTTS) { toast('Bu brauzerda ovozli o‘qish yo‘q'); return; } this.stop(); const my = this.tok; this.on = true; this.keep = [];
-    const v = this.pick(); let i = 0; const next = () => { if (my !== this.tok) return; if (i >= list.length) { this.on = false; onI && onI(-1); done && done(); return; }
-      const u = new SpeechSynthesisUtterance(list[i].replace(/[“”]/g, '')); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-US'; u.rate = S.rate; this.keep.push(u); onI && onI(i);
-      let ended = false; const fin = () => { if (!ended) { ended = true; i++; next(); } }; u.onend = fin; u.onerror = fin; speechSynthesis.speak(u); }; setTimeout(next, 60); } };
-if (canTTS) { speechSynthesis.getVoices(); try { speechSynthesis.addEventListener('voiceschanged', () => { if (route()[0] === 'settings') render(); }); } catch (e) { } }
+/* ================= O'qib berish (inglizcha) =================
+   Tayyor MP3 (docs/a/<ovoz>/) o'qiladi. Fayl topilmasa yoki internet bo'lmasa, qurilmaning o'z ovozi ishlaydi. */
+const voiceNow = () => VOICES.find(v => v.id === S.vo) || VOICES[0];
+const SPEED = r => r < .8 ? .8 : r > 1 ? 1.15 : 1;
+const Clip = { a: null, m: new Map(),
+  el() { if (!this.a) { this.a = new Audio(); this.a.preload = 'auto'; } return this.a; },
+  async load(k) { if (!isWeb) throw Error('file'); const c = new AbortController(), T = setTimeout(() => c.abort(), 9000);
+    try { const r = await fetch(`a/${k}.mp3`, { signal: c.signal }); if (!r.ok || !/audio|octet/.test(r.headers.get('content-type') || '')) throw Error('audio ' + r.status);
+      return URL.createObjectURL(new Blob([await r.arrayBuffer()], { type: 'audio/mpeg' })); } finally { clearTimeout(T); } },
+  get(v, t) { const k = v + '/' + clipId(t); let p = this.m.get(k); if (p) { this.m.delete(k); this.m.set(k, p); return p; }
+    p = this.load(k); this.m.set(k, p); p.catch(() => this.m.delete(k));
+    if (this.m.size > 60) { const [o, q] = this.m.entries().next().value; this.m.delete(o); q.then(u => URL.revokeObjectURL(u), () => { }); } return p; } };
+const TTS = { on: false, tok: 0, keep: [],
+  pick() { const v = canTTS ? speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)) : []; return v.find(x => /Google UK English Female|Google US English|Samantha|Daniel|Aria|Jenny|Sonia/i.test(x.name)) || v.find(x => /en[-_](GB|US)/i.test(x.lang)) || v[0]; },
+  stop() { this.tok++; this.on = false; if (Clip.a) { Clip.a.onended = Clip.a.onerror = null; Clip.a.pause(); } if (canTTS) speechSynthesis.cancel(); $$('.say').forEach(e => e.classList.remove('say')); $$('[data-speaking]').forEach(b => { b.removeAttribute('data-speaking'); }); },
+  play(list, onI, done, vo) { this.stop(); const my = this.tok, v = vo || voiceNow().id; this.on = true; this.keep = []; let i = 0;
+    const end = () => { this.on = false; onI && onI(-1); done && done(); };
+    const next = async () => { if (my !== this.tok) return; if (i >= list.length) return end();
+      let ended = false; const fin = () => { if (!ended && my === this.tok) { ended = true; i++; next(); } };
+      let url = null; try { url = await Clip.get(v, list[i]); } catch (e) { } if (my !== this.tok) return; onI && onI(i);
+      if (!url) return this.device(list[i], fin, end);
+      if (i + 1 < list.length) Clip.get(v, list[i + 1]).catch(() => { });
+      const A = Clip.el(); A.onended = fin; A.onerror = () => { if (my === this.tok && !ended) { A.onerror = null; this.device(list[i], fin, end); } };
+      A.src = url; A.defaultPlaybackRate = A.playbackRate = SPEED(S.rate); A.preservesPitch = A.webkitPreservesPitch = true;
+      const p = A.play(); if (p) p.catch(e => { if (my === this.tok && e.name === 'NotAllowedError') { this.stop(); onI && onI(-1); } }); };
+    next(); },
+  device(t, fin, end) { if (!canTTS) { toast('Audio yuklanmadi. Internetni tekshiring.'); return end(); }
+    const v = this.pick(), u = new SpeechSynthesisUtterance(t.replace(/[“”]/g, '')); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-US'; u.rate = S.rate; this.keep.push(u); u.onend = u.onerror = fin; speechSynthesis.speak(u); } };
+if (canTTS) speechSynthesis.getVoices();
 
 /* ================= Ovozni tanish va yozib olish ================= */
 const ERR = {
@@ -83,12 +103,15 @@ const Rec = { live: false, text: '', url: null, t0: 0,
 
 /* ================= Marshrut ================= */
 const route = () => (location.hash.replace(/^#\/?/, '') || 'home').split('/');
-const go = h => { if (location.hash === '#/' + h) render(); else location.hash = '#/' + h; };
+const go = h => { if (h === 'voices') voBack = route()[0] === 'settings' ? 'settings' : 'home'; if (location.hash === '#/' + h) render(); else location.hash = '#/' + h; };
 const V = {}; let act = {};
 function render(keep) { const y = scrollY, r = route(); act = {}; const f = V[r[0]] || V.home; const html = f(...r.slice(1)); if (html != null) app.innerHTML = html; scrollTo(0, keep ? y : 0); }
 addEventListener('hashchange', () => { TTS.stop(); clearInterval(RUN.tick); Rec.kill(); render(); });
-let unlocked = !isIOS || !canTTS; // iPhone: ovoz faqat birinchi bosishdan keyin ruxsat etiladi
-document.addEventListener('click', e => { if (!unlocked) { unlocked = true; const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } const b = e.target.closest('[data-a]'); if (!b) return; const f = act[b.dataset.a] || ACT[b.dataset.a]; if (f) { e.preventDefault(); f(b.dataset.v, b); } });
+let unlocked = false; // telefon ovozga faqat birinchi bosishdan keyin ruxsat beradi: shu bosishda jim fayl chalinadi
+const SILENT = 'data:audio/wav;base64,UklGRjQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YRAAAAAAAAAAAAAAAAAAAAAAAAAA';
+document.addEventListener('click', e => { if (!unlocked) { unlocked = true; const A = Clip.el(); A.src = SILENT; const p = A.play(); if (p) p.catch(() => { });
+    if (isIOS && canTTS) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } }
+  const b = e.target.closest('[data-a]'); if (!b) return; const f = act[b.dataset.a] || ACT[b.dataset.a]; if (f) { e.preventDefault(); f(b.dataset.v, b); } });
 document.addEventListener('change', e => { const b = e.target.closest('[data-c]'); if (b) { S[b.dataset.c] = b.type === 'range' || b.dataset.n ? +b.value : b.value; save(); } });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { TTS.stop(); if (Rec.live) Rec.stop(); } });
 const ACT = {
@@ -116,6 +139,7 @@ V.home = () => { const weak = Object.keys(mem.stat).filter(k => mem.stat[k].last
   <section class="ticket"><h1>${s ? 'Boshlangan bilet bor' : 'Bilet oling va gapiring'}</h1><p>${s ? `${s.i + 1}-topshiriqda to‘xtagansiz, jami ${s.items.length} ta.` : 'Savolni eshitasiz, ovozda javob berasiz, ball va izoh olasiz.'}</p><div class="cut"></div>
   <div class="cnt">${[['nq', 'savol', 'q'], ['nw', 'ibora', 'w'], ['nx', 'matn', 'x']].map(([k, n, t]) => `<div><b class="num">${s ? s.items.filter(z => z.t === t).length : S[k]}</b><span>${n}</span></div>`).join('')}</div><div class="stack" style="margin-top:16px;gap:10px">
   <button class="btn" data-a="${s ? 'resume' : 'start'}">${I('mic')}${s ? 'Davom ettirish' : 'Biletni boshlash'}</button>${s ? '<button style="min-height:44px;font-weight:600;color:inherit" data-a="start">Yangi bilet olish</button>' : ''}</div></section>
+  ${VOICES.some(v => v.id === S.vo) ? '' : `<button class="card row" style="text-align:left;width:100%" data-a="go" data-v="voices"><span class="im tag q" style="width:44px;height:44px;padding:0;border-radius:12px;justify-content:center">${I('vol')}</span><span class="grow"><span class="b">O‘zingizga yoqqan ovozni tanlang</span><span class="mut sm" style="display:block">${VOICES.length} ta ovoz bor, avval eshitib ko‘ring</span></span>${I('next')}</button>`}
   <section class="card"><h2 style="margin-bottom:4px">Yodlash</h2>${['q', 'w', 'x'].map(t => { const n = knownN(t), a = T[t].L.length; return `<button class="prow" data-a="go" data-v="learn/${t}"><span class="im tag ${t}" style="padding:0;border-radius:12px">${I(T[t].ic)}</span><span><span class="row between"><span class="b">${T[t].n}</span><span class="mut sm num">${n} / ${a}</span></span><span class="bar" style="display:block;margin-top:7px;--c:var(--${t})"><i style="width:${100 * n / a}%"></i></span></span><span class="mut">${I('next')}</span></button>`; }).join('')}</section>
   ${weak ? `<button class="card row" style="text-align:left;width:100%" data-a="weak"><span class="grow"><span class="b">Xatolar ustida ishlash</span><span class="mut sm" style="display:block">${weak} ta topshiriqda ball 70 dan past</span></span>${I('next')}</button>` : ''}
   </div>${tabs('home')}`; };
@@ -279,10 +303,17 @@ V.stats = () => { const H = mem.hist, L = Object.entries(mem.stat), avg = L.leng
 
 /* ================= Sozlama va yordam ================= */
 V.settings = () => { let sure = false; act.reset = (_, b) => { if (!sure) { sure = true; b.textContent = 'Aniqmi? Yana bir marta bosing'; return; } mem = JSON.parse(JSON.stringify(DEF)); mem.set = S; save(); toast('Natijalar o‘chirildi'); render(); };
-  act.back = () => RUN.items.length ? go('run') : go('home'); act.test = () => TTS.play(['This is how the examiner will sound.']); const v = TTS.voices();
+  act.back = () => RUN.items.length ? go('run') : go('home'); act.test = () => TTS.play([introOf(voiceNow())]);
   return `<div class="wrap stack">${bar('Sozlamalar')}<section class="card stack"><h2>Ko‘rinish</h2>${seg('theme', [['auto', 'Avto'], ['light', 'Yorug‘'], ['dark', 'Tungi']], 'Ko‘rinish')}</section>
-  <section class="card"><h2>Ovoz</h2>${sw('speak', 'Savolni ovozda o‘qish')}${sw('readAns', 'To‘g‘ri javobni o‘zi o‘qisin')}${sw('sound', 'Tugma va natija tovushlari')}${v.length ? `<div class="set"><label class="b" for="vc">Inglizcha ovoz</label><select id="vc" class="field" data-c="voice"><option value="">Avtomatik</option>${v.map(o => `<option value="${esc(o.voiceURI)}" ${o.voiceURI === S.voice ? 'selected' : ''}>${esc(o.name)}</option>`).join('')}</select></div>` : ''}<div class="stack" style="margin-top:10px">${seg('rate', [[.7, 'Sekin'], [.9, 'O‘rtacha'], [1.05, 'Tez']], 'Tezlik')}<button class="btn line" data-a="test">${I('vol')}Ovozni sinash</button></div></section>
+  <section class="card"><h2>Ovoz</h2>${sw('speak', 'Savolni ovozda o‘qish')}${sw('readAns', 'To‘g‘ri javobni o‘zi o‘qisin')}${sw('sound', 'Tugma va natija tovushlari')}<button class="set" style="width:100%;text-align:left" data-a="go" data-v="voices"><span><span class="b">O‘qiydigan ovoz</span><span class="mut sm" style="display:block">${voiceNow().n}, ${voiceNow().a.toLowerCase()}</span></span><span class="mut">${I('next')}</span></button><div class="stack" style="margin-top:10px">${seg('rate', [[.7, 'Sekin'], [.9, 'O‘rtacha'], [1.05, 'Tez']], 'Tezlik')}<button class="btn line" data-a="test">${I('vol')}Ovozni sinash</button></div></section>
   <button class="btn line" data-a="go" data-v="help">${I('help')}Yordam</button><button class="btn line" style="color:var(--no)" data-a="reset">Natijalarni o‘chirish</button></div>`; };
+let voBack = 'home';
+V.voices = () => { act.back = () => go(voBack); const cur = voiceNow().id;
+  act.hear = (id, b) => { if (b.dataset.speaking) return TTS.stop(); TTS.play([introOf(VOICES.find(z => z.id === id))], i => { if (i < 0) b.removeAttribute('data-speaking'); }, null, id); b.dataset.speaking = 1; };
+  act.pickv = id => { S.vo = id; save(); TTS.stop(); render(1); toast(`${voiceNow().n} tanlandi`); };
+  const row = v => `<div class="set vo"><button class="ic hear" data-a="hear" data-v="${v.id}" aria-label="${v.n} ovozini eshitish"><span class="p">${I('vol')}</span><span class="s">${I('stop')}</span></button><div class="grow"><div class="b">${v.n}</div><div class="mut sm">${v.a}</div></div>${v.id === cur ? `<span class="btn small done">${I('ok')}Tanlangan</span>` : `<button class="btn small" data-a="pickv" data-v="${v.id}" aria-label="${v.n} ovozini tanlash">Tanlash</button>`}</div>`;
+  return `<div class="wrap stack">${bar('O‘qiydigan ovoz')}<p class="mut">Karnay belgisini bosing, ovoz o‘zini tanishtiradi. Yoqqanini tanlang, butun saytni shu ovoz o‘qiydi.</p>
+  <section class="card">${VOICES.map(row).join('')}</section></div>`; };
 V.help = () => { const d = (t, b) => `<details class="card"><summary>${t}${I('down')}</summary><div class="stack" style="gap:8px;padding-top:6px">${b}</div></details>`;
   return `<div class="wrap stack">${bar('Yordam')}${envNote()}${d('Qanday tayyorlanaman?', '<p>1. O‘rganish bo‘limida javobni tinglang va tarjimasi bilan o‘qing.</p><p>2. “Inglizchasini yashirish”ni yoqib, o‘zbekchasiga qarab ayting.</p><p>3. “Ovozda javob berish” orqali tekshiring.</p><p>4. Nazorat bo‘limida to‘liq bilet yeching.</p>')}
   ${d('Mikrofon ishlamayapti', '<p>Android’da Chrome, iPhone’da Safari’dan oching. Telegram ichidagi oynada mikrofon ishlamasligi mumkin.</p><p>Brauzer ruxsat so‘raganda “Ruxsat berish”ni bosing. Avval rad etgan bo‘lsangiz, manzil satri yonidagi sayt sozlamalaridan mikrofonni yoqing.</p><p>“Avtomatik” usulda gapingiz matnga aylantirilib tekshiriladi. “Ovoz yozish”da ovozingiz yoziladi, uni qayta eshitib, o‘zingiz belgilaysiz. Ikkalasi ham ishlamasa, “Yozib kiritish”ni tanlang.</p>')}

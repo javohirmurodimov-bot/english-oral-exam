@@ -1,10 +1,13 @@
 # Og'zaki nazorat: ingliz tili
 
-Business English og'zaki imtihoniga tayyorgarlik sayti: 95 savol, 185 ibora, 15 matn. Server kerak emas, `docs/index.html` bitta faylda.
+Business English og'zaki imtihoniga tayyorgarlik sayti: 95 savol, 185 ibora, 15 matn. Server kerak emas: sahifa `docs/index.html` da, ovozlar `docs/a/` da.
 
 - `data/` – savol, javob, tarjima va kalit so'zlar (matn fayllar, shu yerda tahrirlanadi)
 - `src/` – baholash mexanizmi, ko'rinish va dastur kodi
+- `src/voice.js` – ovozlar ro'yxati (Olivia va Daniel). Audio fayl nomi matndan hisoblanadi: matn o'zgarsa, audiosini ham qayta yozish kerak, aks holda o'sha gapni qurilmaning o'z ovozi o'qiydi
 - `node build.js` – saytni `docs/` ga yig'adi
 - `node test.js` – hamma namunaviy javob 100% olishini va begona javoblar past ball olishini tekshiradi
 
 Sayt: https://javohirmurodimov-bot.github.io/english-oral-exam/
+
+Ovozlar [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0) modeli bilan yozilgan.
