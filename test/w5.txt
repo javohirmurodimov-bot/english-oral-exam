@@ -2,17 +2,9 @@
 84|two companies become one bigger company
 84|two companies become one
 18|company makes goods using machines
-12|person owns shares company gets dividends
-80|person own business alone
 86|company buy another company
-52|company sell large quantities shops
 18|company produce goods
 100|person buy franchise
-19|company main office
 19|it's the company's main office
-41|money person owe bank
-16|shop sell products customers
 29|make something smaller
 151|try very hard
-25|big company works many countries
-14|smaller company belongs bigger one

@@ -1,0 +1,8 @@
+12|person owns shares company gets dividends
+80|person own business alone
+52|company sell large quantities shops
+19|company main office
+41|money person owe bank
+16|shop sell products customers
+25|big company works many countries
+14|smaller company belongs bigger one

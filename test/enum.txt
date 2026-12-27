@@ -1,0 +1,23 @@
+q|23|I can spend less on clothes, restaurants, taxis, travel, entertainment.
+q|8|There are sole traders, partnerships, companies, franchises, multinationals.
+q|30|A CV should contain your name, contact details, education, work experience, skills, languages.
+q|30|a cv should contain your name contact details education work experience skills languages and references
+q|91|I have seen plastic bottles, cans, boxes, glass jars, paper bags.
+q|91|i have used plastic bottles paper bags cardboard boxes glass jars and metal cans
+q|8|i know sole traders partnerships limited companies franchises and multinational companies
+q|32|the most valuable skills are communication teamwork computer skills foreign languages problem solving and creativity
+q|35|an entrepreneur needs leadership creativity communication skills financial knowledge and good planning
+q|15|current assets are cash stocks and money from customers long term assets are buildings land machines and equipment
+q|17|businesses can face credit risk currency risk high interest rates falling sales and debts
+q|87|the main problems are late delivery damaged goods wrong address missing documents and bad weather
+q|94|the main triggers are hard plastic tight lids strong tape and small tabs
+q|27|the best indicators are revenue net profit profit margin cash flow and return on investment
+q|62|common mistakes are reading from slides speaking too fast no eye contact and too much text
+w|54|Basic materials, such as cotton, oil, wood and steel.
+w|54|natural materials like cotton oil wood and steel
+w|64|Money spent on rent, travel, salaries and other things.
+w|64|money spent on rent travel salaries and other things
+w|68|extra things from the company like insurance free lunch car and phone
+w|83|official papers such as forms licences and certificates
+w|31|cash and things like shares and bonds that are easy to sell
+w|2|limits on imports such as tariffs quotas and bans

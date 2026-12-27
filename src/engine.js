@@ -229,10 +229,13 @@ const Engine = (() => {
      bitta ega va bir necha fe'l ("companies should cut costs, send invoices ...") – bu gap. Iborada qisqa ta'rif ham to'g'ri, shuning uchun
      uzuqlik bir necha belgi bo'yicha baholanadi (Gram.frag): yordamchi so'zlar ulushi, artiklsiz otlar, takror, bog'lanmagan joylar.
      FRAG vaznlari 1124 ta to'g'ri ta'rif va 370 ta ro'yxatda logistik regressiya bilan topilgan. Chegaralar test/ dagi javoblarda tanlangan */
+  const ENUM = /^(what (types|information|skills|problems|difficulties|financial risks|challenges|factors|triggers|are (the )?(most common|essential|current|risks|stages))|which|if your income|can you think)/i;     // javobi sanab beriladigan savollar
   const FRAG = [-3.63, -0.83, 0.65, 1.17, 4.52, 1.49, -2.76, -2.29, -1.37, -0.62], FRAG0 = 4.16;
+  // true – ro'yxat, 0 – aniq gap, false – aniqlanmadi
   function bare(text, few, isQ, term) {
-    const z = GR.shape(text), v = z.s + z.b; if (z.n < 4) return false;
-    if (!isQ) { if (z.s ? !z.g && z.n / v >= 6 : z.g / z.n < 0.12) return true; const r = GR.frag(text, term); return !r.ok && r.f.reduce((a, x, i) => a + x * FRAG[i], FRAG0) > 1.2; }
+    const z = GR.shape(text), v = z.s + z.b; if (isQ && z.open && ENUM.test(term)) return 0; if (z.n < (isQ ? 4 : 3)) return false;
+    if (!isQ) { const r = GR.frag(text, term); if (r.enu) return 0; return r.no || !r.ok && r.f.reduce((a, x, i) => a + x * FRAG[i], FRAG0) > 1.2; }
+    const seg = text.split(/[,;.]+/).filter(x => /[a-z]/i.test(x)); if (seg.length > 4 && z.n / seg.length <= 4 && !seg.some(x => { const y = GR.shape(x); return y.s && y.n > 4; })) return true;     // vergul bilan sanalgan qisqa bo'laklar; "I can spend less on clothes, taxis, travel" – gap
     return !z.s || few + (2 * z.s - z.k) / z.n < 0.44 && !(z.lead && v >= 3 && v / z.n >= 0.15);
   }
   const gramMemo = new Map();
@@ -288,7 +291,7 @@ const Engine = (() => {
     ideas.forEach(x => { if (x.ok) { x.at = [...new Set(x.h.p.map(p => T[p].w))].sort((a, b) => a - b); x.cr = x.h.c; } delete x.hits; delete x.h; delete x.top; });
     // uch so'zli bo'laklar takrorlansa, uzunlik oshmaydi
     const tri = new Set(); for (let i = 0; i + 2 < n; i++) tri.add(T[i].r + ' ' + T[i + 1].r + ' ' + T[i + 2].r);
-    const nx = n < 3 ? n : Math.min(n, tri.size + 2), few = T.filter(t => FW.has(t.r)).length / n, list = (nx >= 5 ? few < (nx >= 8 ? 0.2 : 0.1) : !isQ && n > 2 && !few && !phrase && !/[’'`]s\b/.test(text)) && !clause(T) || !blank && bare(text, few, isQ, item.q);
+    const nx = n < 3 ? n : Math.min(n, tri.size + 2), few = T.filter(t => FW.has(t.r)).length / n, row = blank ? 0 : bare(text, few, isQ, item.q), list = row !== 0 && ((nx >= 5 ? few < (nx >= 8 ? 0.2 : 0.1) : !isQ && n > 2 && !few && !phrase && !/[’'`]s\b/.test(text)) && !clause(T) || row);
     const r = finish({ item, ideas, errs: raw === 2 ? [] : grammar(text).slice(), traps, warn: warn.map(w => w.m), bad, list, words, n, nx, isQ, text });
     if (!raw && !blank && n > 3 && ((r.other = another(item, text, r.score)) || (r.vague = r.score >= 60 && !(r.score >= 90 && feats(text).size < 2) && vague(item, text)))) finish(r);
     return r;

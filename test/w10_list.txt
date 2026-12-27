@@ -1,0 +1,38 @@
+3|product special different better competitors feature
+7|buyer seller deal money
+12|person owns shares company profit
+16|shop sells goods customers people
+18|company makes products factory machines workers
+22|value currency dollar soum
+36|goods materials stock warehouse company
+38|bank loan house pay years
+43|money left costs company
+48|company pay debt law
+50|company sells materials factories
+54|cotton oil wood steel products
+56|other company does work cheaper
+57|building goods stored delivery
+62|people companies pay government money
+70|duty job person do something
+74|person stops working age pension
+80|one person owns business alone debts
+84|companies join one big company
+90|highest person makes decisions company
+96|young student works company experience
+100|person buys brand name system
+107|meeting topics list time
+110|idea plan offer people think
+120|customers company wants sell products
+123|people tell friends product good
+136|angry little bad feeling
+139|thank you feeling help
+147|old things new things plastic paper
+153|planning organising controlling business
+159|send goods customer
+161|customer money return bad product
+164|question information product
+167|call again money late customer
+171|payment bill late date
+173|document price goods customer pay
+176|small group people opinions product
+179|strong anger control difficult

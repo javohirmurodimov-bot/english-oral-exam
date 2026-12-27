@@ -457,8 +457,10 @@ const Gram = (() => {
      Kalit so'zlar ro'yxatini gaplardan ajratish uchun (engine.js) */
   const SUBJ = S('i you we they he she it this that these those there who which what everyone everybody someone somebody nobody others people one'), CONT = /^(i|you|we|they|he|she|it|that|there|who|what|here)'(s|re|m|ll|ve|d)$/;
   const LINK = S('and or but because so if when while as than then also not very more most less too for example first second finally just only');
+  // duduqlanish: ketma-ket takrorlangan 1–3 so'z bir marta hisoblanadi ("the company the company")
+  const once = w => { const o = []; for (const x of w) { o.push(x); for (let k = 1; k < 4; k++) if (o.length >= 2 * k && o.slice(-k).join(' ') === o.slice(-2 * k, -k).join(' ')) { o.length -= k; break; } } return o; };
   function shape(text) {
-    const w = text.toLowerCase().replace(/[\u2018\u2019\u02BB\u02BC\u0060\u00B4]/g, "'").split(/\s+/).map(t => t.replace(/^[^a-z0-9]+|[^a-z0-9%]+$/g, '')).filter(Boolean), n = w.length;
+    const w = once(text.toLowerCase().replace(/[\u2018\u2019\u02BB\u02BC\u0060\u00B4]/g, "'").split(/\s+/).map(t => t.replace(/^[^a-z0-9]+|[^a-z0-9%]+$/g, '')).filter(Boolean)), n = w.length;
     const N = x => x !== undefined && (NC.has(x) || NP.has(x) || UNC.has(x) || x === 'people'), pl = x => NP.has(x) || x === 'people';
     const known = x => N(x) || V.has(x) || isA(x) || ADV.has(x) || PREP.has(x) || CONJ.has(x) || DET.has(x) || NUM.has(x) || BE.has(x) || AUX.has(x) || SUBJ.has(x) || LINK.has(x) || x === 'to' || MORE.has(x);
     const nounish = x => x !== undefined && (N(x) || !known(x)), helper = x => BE.has(x) || BEN.has(x) || isM(x) || AUX.has(x) || /^(has|have|had|dont|doesnt|cant|isnt|arent|wont)$/.test(x || '');
@@ -482,24 +484,34 @@ const Gram = (() => {
       }
       if (base && !(N(x) && !follow(q)) && !PREP.has(p) && !isA(p)) b++;
     }
-    return { s, b, k, n, g, lead };
+    // sanab beriladigan javob to'liq gap bilan boshlangan: "a CV should contain your name, education ...", "the main problems are ..."
+    const open = w.slice(1, 7).some((x, i) => /^(is|are|have|has|need|needs|know|see|seen|use|used|contain|contains|include|includes|face|can|should|must)$/.test(x) && (/^(i|we|you|they|he|she|it|there)$/.test(w[i]) || (i && nounish(w[i])) || agent(w[i]))) && (DET.has(w[0]) || SUBJ.has(w[0]) || agent(w[0]) || isA(w[0]));
+    return { s, b, k, n, g, lead, open };
   }
   /* Ibora ta'rifi: bog'langan ("a person who owns shares") yoki uzuq so'zlar qatori ("person company shares owner").
-     f – belgilar (vaznlari engine.js, FRAG), ok – aniq bog'langan yoki juda qisqa, ro'yxat deb hisoblanmaydi */
+     f – belgilar (vaznlari engine.js, FRAG), ok – aniq bog'langan yoki juda qisqa, no – aniq uzuq so'zlar qatori */
   const GLUE = /^(and|or|not|to|minus|plus|again|using|used|paying|can|must|have|has|you|we|they|it)$/, HEAD = /^(it|this|a|an|the|to|when|these|they|if|how)$/, SMALL = /^(a|an|the|this|its|their|your|his|her|our|my|it|is|are|you|we|he|she|they|i|someone|something|when|to|if|these|how|all)$/;
   const NEWN = /^(another|other|a|an|the|one|new|bigger|their|its|your)$/;
   function frag(text, term) {
-    const W = t => t.toLowerCase().replace(/[\u2018\u2019\u02BB\u02BC\u0060\u00B4]/g, "'").split(/\s+/).map(x => x.replace(/^[^a-z0-9]+|[^a-z0-9%]+$/g, '')).filter(Boolean), w = W(text), tm = W(term), n = w.length, z = shape(text);
-    const N = x => NC.has(x) || NP.has(x) || UNC.has(x) || x === 'people', pl = x => NP.has(x) || x === 'people', seen = new Set(); let bare = 0, dup = 0, twin = 0, jun = 0, run = 0, max = 0;
+    const W = t => t.toLowerCase().replace(/[\u2018\u2019\u02BB\u02BC\u0060\u00B4]/g, "'").split(/\s+/).map(x => x.replace(/^[^a-z0-9]+|[^a-z0-9%]+$/g, '')).filter(Boolean), w = once(W(text)), tm = W(term), n = w.length, z = shape(w.join(' '));
+    const N = x => NC.has(x) || NP.has(x) || UNC.has(x) || x === 'people', pl = x => NP.has(x) || x === 'people', seen = new Set(); let bare = 0, dup = 0, jun = 0, run = 0, max = 0;
     w.forEach((y, i) => { const p = w[i - 1], q = w[i + 1];
-      if (N(y) || (V.has(y) && !BE.has(y))) { if (seen.has(y) && !NEWN.test(p || '') && w[i - 2] !== 'another') dup++; if (y === p) twin++; seen.add(y); }
+      if (N(y) || (V.has(y) && !BE.has(y))) { if (seen.has(y) && !NEWN.test(p || '') && w[i - 2] !== 'another') dup++; seen.add(y); }
       if (NC.has(y) && !vb(y) && !pl(y) && !N(q)) { let j = i - 1; while (j >= 0 && (N(w[j]) || isA(w[j]))) j--; if (!DET.has(w[j]) && !NUM.has(w[j])) bare++; }                      // artiklsiz birlikdagi ot
       if (p && (pl(p) && p !== 'sales' && (N(y) || isA(y)) && !vb(y) || UNC.has(p) && isA(y)) && !/^(and|or)$/.test(q || '') && !/^(what|which|how|many|whose)$/.test(w[i - 2] || '')) jun++;       // "goods other countries"
       run = DET.has(y) || PREP.has(y) || CONJ.has(y) || BE.has(y) || GLUE.test(y) ? 0 : run + 1; max = Math.max(max, run); });
     const g = (z.g + w.filter(x => /^(minus|plus|again|using|used)$/.test(x)).length) / n, f = [g, z.s ? 1 : 0, z.k, 5 * bare / n, 5 * dup / n, jun, HEAD.test(w[0]) ? 1 : 0, Math.min(n, 12) / 12, w.filter(y => SMALL.test(y)).length / n, /ing$/.test(w[0]) ? 1 : 0];
-    const ok = n < 4 || (n === 4 && g >= 0.25) || (tm.every((y, i) => w[i] === y) && /^(is|are|mean|means|was|shows|happens)$/.test(w[tm.length] || ''))
-      || (!dup && !jun && !z.k && max <= 2 && g >= 0.2 && (f[3] <= 0.9 || g >= 0.4)) || (z.s > 0 && g >= 0.22 && !twin && !jun && !z.k) || (z.s > 0 && !dup && !z.k && n <= 7 && n / (z.s + z.b) <= 6);
-    return { f, ok };
+    const named = tm.every((y, i) => w[i] === y) && /^(is|are|mean|means|was|shows|happens)$/.test(w[tm.length] || '');
+    // haqiqiy bog'lovchi so'zlar ulushi ("people", "another", "not" gapni bog'lamaydi). Beshtadan bittasi ham bo'lmasa – so'zlar qatori
+    const tie = (w.filter(x => (LINK.has(x) && x !== 'not') || PREP.has(x) || CONJ.has(x) || (DET.has(x) && x !== 'one' && (x !== 'another' || z.s)) || (SUBJ.has(x) && !/^(people|one|others)$/.test(x)) || BE.has(x) || isM(x) || /^(to|has|have|had|minus|plus|using|used)$/.test(x)).length) / n;
+    const whole = z.s > 0 && /^(when|if|how|where)$/.test(w[0]) && n <= 7;     // "when two companies become one company"
+    // yozib kiritilganda vergul bilan sanalgan bo'laklar: "loan, from a bank, to buy a house"
+    const seg = text.split(/[,;]+/).filter(x => /[a-z]/i.test(x)), sums = / (and|or) /.test(seg[seg.length - 1] || '') && seg.slice(1, -1).every(x => x.trim().split(/\s+/).length < 3), cut = !sums && seg.length > 2 && n / seg.length <= 4 && !HEAD.test(w[0]) && !w.some(x => /^(is|are|means|mean|such|like|example)$/.test(x));
+    const no = !named && (cut || (n < 4 ? n === 3 && !tie && !z.s && !(z.b && verb(w[0]) === 2) : tie < 0.2 && !(z.s && n <= 6 && (NUM.has(w[0]) || whole)) && !(tie && /ing$/.test(w[0]))));
+    const enu = !no && (/\b(such as|like|for example|including|and other)\b/.test(w.join(' ')) || (sums && seg.length > 2));     // misollar sanalgan ta'rif
+    const ok = enu || !no && (n < 4 || named || whole || (tie && !dup && !jun && !z.k && /ing$/.test(w[0])) || (n === 4 && tie >= 0.25)
+      || (!dup && !jun && !z.k && max <= 2 && g >= 0.2 && (f[3] <= 0.9 || g >= 0.4)) || (z.s > 0 && g >= 0.22 && !jun && !z.k) || (z.s > 0 && !dup && !z.k && n <= 7 && n / (z.s + z.b) <= 6));
+    return { f, ok, no, enu };
   }
   return { check, verb, agent, shape, frag };
 })();
