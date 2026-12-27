@@ -1212,18 +1212,23 @@ const Engine = (() => {
      bitta ega va bir necha fe'l ("companies should cut costs, send invoices ...") – bu gap. Iborada qisqa ta'rif ham to'g'ri, shuning uchun
      uzuqlik bir necha belgi bo'yicha baholanadi (Gram.frag): yordamchi so'zlar ulushi, artiklsiz otlar, takror, bog'lanmagan joylar.
      FRAG vaznlari 1124 ta to'g'ri ta'rif va 370 ta ro'yxatda logistik regressiya bilan topilgan. Chegaralar test/ dagi javoblarda tanlangan */
-  /* Saytdagi kalit iboralar so'zma-so'z o'qib berilganmi: javobning necha qismi shu iboralardan iborat (yordamchi so'zlar hisobga olinmaydi).
-     Iboralarni gap ichida ishlatgan to'g'ri javoblarda bu ulush 0.85 dan oshmadi, o'qib berilganda – 1 ga yaqin */
+  /* Saytdagi kalit iboralar o'qib berilganmi: javobning necha qismi shu iboralardan iborat (v). Tartib, tushib qolgan iboralar va bitta-ikkita
+     noto'g'ri eshitilgan so'z farq qilmaydi, chunki ketma-ket ikki so'z iboradagidek kelishi tekshiriladi. f – iboralardan tashqaridagi
+     gap tuzuvchi so'zlar ulushi ("they", "can", "because"): iboralarni gap ichida ishlatgan javobda ular bor, o'qib berilganda yo'q */
   const THIN = /^(the|a|an|and|or|also|of|to|in|on|at|for|with|is|are|its|their|your|my)$/;
-  const thin = t => t.toLowerCase().replace(/[\u2018\u2019\u02BB\u02BC\u0060\u00B4]/g, "'").replace(/[.,!?;:]/g, ' ').split(/\s+/).filter(x => x && !THIN.test(x));
-  function recited(text, item) {
-    const w = thin(text).filter((x, i, L) => x !== L[i - 1]), on = new Uint8Array(w.length); let c = 0;
-    item.k.map(k => thin(label(k[0]))).filter(l => l.length).sort((a, b) => b.length - a.length).forEach(l => {
-      // 1 – aynan, 2 – uch va undan ortiq so'zli iborada bitta so'z noto'g'ri eshitilgan
-      for (let miss = 0; miss < (l.length > 2 ? 2 : 1); miss++) for (let p = 0; p + l.length <= w.length; p++) if (l.every((y, k) => !on[p + k]) && l.filter((y, k) => w[p + k] !== y).length <= miss) { on.fill(1, p, p + l.length); c++; return; } });
-    const v = on.reduce((a, b) => a + b, 0) / w.length;
-    return c > 2 && v >= 0.88;
+  const FRAME = /^(i|we|you|they|he|she|it|there|this|that|who|which|can|could|should|must|may|will|would|because|but|so|if|when|then|while|have|has|does|do|need|needs|is|are|companies|company|people|businesses)$/;
+  const plain = t => t.toLowerCase().replace(/[\u2018\u2019\u02BB\u02BC\u0060\u00B4]/g, "'").replace(/[.,!?;:]/g, ' ').split(/\s+/).filter(Boolean);
+  function reciting(text, item) {
+    const all = plain(text).filter((x, i, A) => x !== A[i - 1]), at = [], w = all.filter((x, i) => !THIN.test(x) && at.push(i)), on = new Uint8Array(w.length), one = new Set(), two = new Set(), gap = new Set();
+    item.k.flatMap(k => label(k[0]).split(',')).map(l => plain(l).filter(x => !THIN.test(x))).forEach(l => { if (l.length === 1) one.add(l[0]); l.forEach((x, i) => { if (i + 1 < l.length) two.add(x + ' ' + l[i + 1]); if (i + 2 < l.length) gap.add(x + ' ' + l[i + 2]); }); });
+    w.forEach((x, i) => { if (one.has(x)) on[i] = 1; if (two.has(x + ' ' + w[i + 1])) on[i] = on[i + 1] = 1; });
+    w.forEach((x, i) => { if (i && !on[i] && gap.has(w[i - 1] + ' ' + w[i + 1])) on[i - 1] = on[i] = on[i + 1] = 1; });
+    // "is", "are" faqat yonidagi so'zlar iboradan bo'lmasa gap tuzuvchi hisoblanadi
+    const cov = new Set(at.filter((_, i) => on[i])), f = all.filter((x, i) => FRAME.test(x) && !cov.has(i) && !(THIN.test(x) && cov.has(i - 1) && cov.has(i + 1))).length
+      + (!on[0] && on[1] && !FRAME.test(w[0]) && GR.verb(w[1]) === 2 ? 1 : 0);     // boshidagi iboraga ega qo'shilgan: "transport connects ..."
+    return { n: w.length, v: on.reduce((a, b) => a + b, 0) / (w.length || 1), f: f / (all.length || 1) };
   }
+  const recited = (text, item) => { const r = reciting(text, item); return r.n > 4 && (r.v >= 0.93 || (r.v >= 0.6 && r.f < 0.03)); };
   const ENUM = /^(what (types|information|skills|problems|difficulties|financial risks|challenges|factors|triggers|are (the )?(most common|essential|current|risks|stages))|which|if your income|can you think)/i;     // javobi sanab beriladigan savollar
   const FRAG = [-3.63, -0.83, 0.65, 1.17, 4.52, 1.49, -2.76, -2.29, -1.37, -0.62], FRAG0 = 4.16;
   // true – ro'yxat, 0 – aniq gap, false – aniqlanmadi
@@ -1232,7 +1237,7 @@ const Engine = (() => {
     const z = GR.shape(text), v = z.s + z.b; if (isQ && recited(text, item)) return true; if (isQ && z.open && ENUM.test(term)) return 0; if (z.n < (isQ ? 4 : 3)) return false;
     if (!isQ) { const r = GR.frag(text, term); if (r.enu) return 0; return r.no || !r.ok && r.f.reduce((a, x, i) => a + x * FRAG[i], FRAG0) > 1.2; }
     const seg = text.split(/[,;.]+/).filter(x => /[a-z]/i.test(x)); if (seg.length > 4 && z.n / seg.length <= 4 && !seg.some(x => { const y = GR.shape(x); return y.s && y.n > 4; })) return true;     // vergul bilan sanalgan qisqa bo'laklar; "I can spend less on clothes, taxis, travel" – gap
-    return !z.s || few + (2 * z.s - z.k) / z.n < 0.44 && !(z.lead && v >= 3 && v / z.n >= 0.15);
+    return !z.s || few + (2 * z.s - z.k) / z.n < 0.44 && !(z.lead && (z.s > 1 || v >= 3 && v / z.n >= (z.open ? 0.12 : 0.15)));
   }
   const gramMemo = new Map();
   function grammar(text) {
@@ -1451,7 +1456,7 @@ const Engine = (() => {
     return { score: n ? Math.round(100 * d[0][0] / n) : 0, words: real };
   }
   const grade = s => s >= 90 ? { g: 5, t: 'a’lo' } : s >= 70 ? { g: 4, t: 'yaxshi' } : s >= 60 ? { g: 3, t: 'qoniqarli' } : { g: 2, t: 'qoniqarsiz' };
-  return { evalEn, evalUz, evalRead, self, pick, finish, finishUz, grade, normUz, tokensEn, findEn, hasEn, grammar, setBank, label, flat, seen: (a, T) => find(comp(a), T, null, 1).length > 0, kept: a => ({ left: comp(a).k.map(t => t.r || '*').join(' '), dropped: a.split(/[\s>_]+/).length > comp(a).k.length }) };
+  return { reciting, evalEn, evalUz, evalRead, self, pick, finish, finishUz, grade, normUz, tokensEn, findEn, hasEn, grammar, setBank, label, flat, seen: (a, T) => find(comp(a), T, null, 1).length > 0, kept: a => ({ left: comp(a).k.map(t => t.r || '*').join(' '), dropped: a.split(/[\s>_]+/).length > comp(a).k.length }) };
 })();
 
 Engine.setBank(DATA.W, DATA.Q);
