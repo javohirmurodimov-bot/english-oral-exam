@@ -1,7 +1,7 @@
 // Sahifa: avval internetdan yangi versiya, aloqa bo'lmasa saqlangan nusxa.
 // Audio (a/...mp3): fayl nomi matnga bog'liq, o'zgarmaydi, shuning uchun bir marta eshitilgani telefondan olinadi
 const C = 'oral-exam', A = 'oral-exam-audio';
-self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(['./', 'icon.png', 'manifest.webmanifest']))); self.skipWaiting(); });
+self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(['./', 'f/ah.woff2', 'icon.png', 'manifest.webmanifest']))); self.skipWaiting(); });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || !e.request.url.startsWith(self.registration.scope)) return;

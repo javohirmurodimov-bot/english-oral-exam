@@ -47,7 +47,7 @@ if (require.main === module) {
   const eng = rd('src/engine.js').replace(/if \(typeof module.*\n?$/, '');
   if (fs.existsSync(P + 'src/app.js')) {
     const vo = rd('src/voice.js').replace(/if \(typeof module.*\n?$/, '');
-    const js = `const DATA=${JSON.stringify(DATA).replace(/</g, '\\u003c')};\n${eng}\n${vo}\n${rd('src/app.js')}`;
+    const js = `const DATA=${JSON.stringify(DATA).replace(/</g, '\\u003c')};\n${eng}\n${vo}\n${rd('src/ui.js')}\n${rd('src/app.js')}`;
     const html = rd('src/template.html').replace('/*CSS*/', () => rd('src/style.css')).replace('/*JS*/', () => js);
     fs.writeFileSync(P + 'docs/index.html', html); console.log('docs/index.html', (html.length / 1024 | 0) + ' KB');
   }
