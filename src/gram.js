@@ -447,6 +447,10 @@ const Gram = (() => {
     return out.sort((x, y) => x.i - y.i).map(({ i, ...e }) => e);
   }
   const an = x => /^(?:[aeio]|un(?!i)|umb|up|ug|hour|honest)/.test(x) && !/^(one|euro)/.test(x) ? 'an' : 'a';
-  return { check };
+  /* Fe'lmi: 2 – aniq fe'l, 1 – ot ham bo'lishi mumkin (cost, work), 0 – fe'l emas. Ro'yxatni gapdan ajratish uchun (engine.js) */
+  const MORE = S('join merge combine unite split fire cut set run hold reject gain launch register manufacture assemble deliver assess evaluate estimate handle guide fix swap merge replace grow stay try let put win bring look');
+  const verb = x => { const o = V.get(x); if (MORE.has(x)) return 2; if (!o) return /^(?:join|merg|combin|unit|fir|reject|gain|launch|register|manufactur|assembl|assess|evaluat|estimat|handl|guid|fix|swap)(?:s|es|ed|ing)$/.test(x) ? 2 : 0; const n = NC.has(x) || NP.has(x) || UNC.has(x); if (n && /ing$/.test(x)) return 1; return Object.values(o).some(pure) ? 2 : n || o.b ? 1 : 2; };
+  const agent = x => HUM.has(x) || HUM.has(NP.get(x)) || /^(people|company|companies|firm|firms|business|businesses|organi[sz]ations?|shops?|stores?|banks?|governments?|country|countries|staff|team|teams|someone|somebody|one)$/.test(x);
+  return { check, verb, agent };
 })();
 if (typeof module !== 'undefined') module.exports = Gram;

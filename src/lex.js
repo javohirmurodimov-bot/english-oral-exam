@@ -241,6 +241,18 @@ not no never cannot without nobody none nothing nor`.split('\n').map(l => l.spli
     MN: 'Financial exposure|Taxes|Franchise fees|Management fee|Outstanding balance|Retained profit|Turnover', NM: 'Market share|Gross profit margin|Return on investment|Exchange rate|Consumer purchasing power', MD: 'Mortgage', MT: 'Liquid assets', TM: 'Assets',
     N: 'Warehouse capacity|Workload', T: 'Raw materials|Peelings|Effluent', TND: 'Inventory', FA: 'Annoyance|Frustration|Gratitude|Rage'
   };
-  return { SYN, SET, PH, ASR, NEQ, KIND };
+  // Bir o'zakdan yasalgan, ma'nosi bir xil so'zlar: "late payment" = "pay late". Ma'nosi boshqalari (expense/expensive, use/useful) atayin yo'q
+  const DER = `pay payment|argue argument|agree agreement|negotiate negotiation|prepare preparation|compare comparison|explain explanation|connect connection|cooperate cooperation|collaborate collaboration|create creation|creative creativity
+innovate innovation innovative|stable stability|analyse analysis analyze|able ability|efficient efficiency|insure insurance|patient patience|calculate calculation|measure measurement|enjoy enjoyable enjoyment|distribute distribution|react reaction
+respond response|diverse diversity diversify|strong strength strengthen|health healthy|apply application|dismiss dismissal|appreciate appreciation|depreciate depreciation|politics political|partner partnership|recruit recruitment|retain retention
+sign signature|free freedom|encourage encouragement|wealth wealthy|high height|wide width|deep depth|long length|sad sadness|happy happiness|attract attractive attraction|persuade persuasion persuasive|support supportive|popular popularity
+similar similarity|manage management|employ employment|value valuable|relation relationship relate|technology technological|flexible flexibility|responsible responsibility|loyal loyalty|honest honesty|safe safety|motivate motivation
+communicate communication|invest investment|improve improvement|develop development|expand expansion|reduce reduction|protect protection|produce production|satisfy satisfaction|recommend recommendation|transparent transparency|secure security
+reliable reliability|require requirement|fail failure|choose choice|decide decision|discuss discussion|solve solution|deliver delivery|educate education|qualify qualification|promote promotion|resign resignation|finance financial`.split(/[|\n]/).map(x => x.trim().split(' '));
+  // Bir tomonlama: "a seller of goods" = "sells goods", lekin "sell" degani "seller" degani emas
+  const AGT = { found: 'find', lives: 'live', owner: 'own', owners: 'own', knowledge: 'know' };
+  'seller:sell buyer:buy maker:make producer:produce provider:provide manager:manage leader:lead borrower:borrow lender:lend exporter:export importer:import distributor:distribute investor:invest competitor:compete speaker:speak listener:listen trainer:train employer:employ user:use'
+    .split(' ').forEach(x => { const [a, b] = x.split(':'); AGT[a] = AGT[a + 's'] = b; });
+  return { SYN, SET, PH, ASR, NEQ, KIND, DER, AGT };
 })();
 if (typeof module !== 'undefined') module.exports = Lex;

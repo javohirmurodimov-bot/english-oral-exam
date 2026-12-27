@@ -2,12 +2,16 @@
 const Engine = (() => {
   const LX = typeof Lex !== 'undefined' ? Lex : require('./lex.js'), GR = typeof Gram !== 'undefined' ? Gram : require('./gram.js');
   const apos = s => s.replace(/[\u2018\u2019\u02BB\u02BC\u0060\u00B4\u2032]/g, "'");
-  const IRR = {man:'person',woman:'person',somebody:'someone',sold:'sell',bought:'buy',paid:'pay',made:'make',kept:'keep',lost:'lose',loss:'lose',losses:'lose',gave:'give',given:'give',grew:'grow',grown:'grow',growth:'grow',took:'take',taken:'take',got:'get',gotten:'get',sent:'send',spent:'spend',left:'leave',chose:'choose',chosen:'choose',brought:'bring',thought:'think',knew:'know',known:'know',held:'hold',met:'meet',said:'say',told:'tell',went:'go',gone:'go',wrote:'write',written:'write',spoke:'speak',spoken:'speak',fell:'fall',fallen:'fall',rose:'rise',risen:'rise',became:'become',ran:'run',running:'run',saw:'see',seen:'see',led:'lead',built:'build',men:'man',people:'people',children:'child',better:'better',centre:'center',programme:'program',programmes:'program',licence:'license',licences:'license',goods:'goods',customs:'customs',less:'less',business:'business',various:'various',analysis:'analyse',analyses:'analyse',lorries:'truck',lorry:'truck',apartment:'flat',apartments:'flat',
+  const IRR = {man:'person',woman:'person',somebody:'someone',sold:'sell',bought:'buy',paid:'pay',made:'make',kept:'keep',lost:'lose',loss:'lose',losses:'lose',gave:'give',given:'give',grew:'grow',grown:'grow',growth:'grow',took:'take',taken:'take',got:'get',gotten:'get',sent:'send',spent:'spend',left:'leave',chose:'choose',chosen:'choose',brought:'bring',thought:'think',knew:'know',known:'know',held:'hold',met:'meet',said:'say',told:'tell',went:'go',gone:'go',wrote:'write',written:'write',spoke:'speak',spoken:'speak',fell:'fall',fallen:'fall',rose:'rise',risen:'rise',became:'become',ran:'run',running:'run',saw:'see',seen:'see',led:'lead',built:'build',men:'person',women:'person',businessmen:'businessman',businesswomen:'businesswoman',people:'people',children:'child',better:'better',centre:'center',programme:'program',programmes:'program',licence:'license',licences:'license',goods:'goods',customs:'customs',less:'less',business:'business',various:'various',analysis:'analyse',analyses:'analyse',lorries:'truck',lorry:'truck',apartment:'flat',apartments:'flat',
     used:'use',using:'use',owed:'owe',owing:'owe',goes:'go',does:'do',did:'do',done:'do',doing:'do',has:'have',had:'have',having:'have',began:'begin',begun:'begin',broke:'break',broken:'break',taught:'teach',felt:'feel',heard:'hear',won:'win',understood:'understand',lent:'lend',dealt:'deal',wore:'wear',worn:'wear',shown:'show',hid:'hide',hidden:'hide',forgot:'forget',forgotten:'forget',stole:'steal',stolen:'steal',meant:'mean',came:'come',lives:'life',threw:'throw',thrown:'throw',drew:'draw',drawn:'draw',drove:'drive',driven:'drive',stood:'stand',withdrew:'withdraw',withdrawn:'withdraw',sought:'seek',caught:'catch',ate:'eat',eaten:'eat',slept:'sleep',tried:'try',tries:'try',supplies:'supply',supplied:'supply',supplying:'supply'};
   // qiyosiy darajalar: cheaper, cheapest -> cheap
   'cheap high low large great small fast quick easy hard strong weak old new rich poor long short safe clean clear young happy busy healthy simple smart tall wide deep dark light fair kind nice rude loud slow bright calm cool lazy tough large fresh'
     .split(' ').forEach(b => { const s = /y$/.test(b) ? b.slice(0, -1) + 'i' : b.replace(/e$/, ''); IRR[s + 'er'] = b; IRR[s + 'est'] = b; });
   IRR.bigger = IRR.biggest = 'big';
+  // umumiy qoida to'g'ri ajratolmaydigan shakllar: controlled, agreed, lowers, added (ad = reklama bilan chalkashmasin)
+  Object.entries({ low: 'lowers lowering lowered', control: 'controlling controlled', agree: 'agreed agreeing', disagree: 'disagreed disagreeing', travel: 'travelling travelled traveling traveled', cancel: 'cancelling cancelled canceling canceled',
+    label: 'labelling labelled', guarantee: 'guaranteed guaranteeing', fight: 'fought', notez: 'noted noting', succeed: 'succeeded succeeding succeeds', speed: 'speeding speeded sped', add: 'added adding', go: 'going', exceed: 'exceeded exceeding exceeds',
+    proceed: 'proceeded proceeding proceeds', fulfil: 'fulfill fulfilled fulfilling fulfills', quarrel: 'quarrelling quarrelled', model: 'modelling modelled', signal: 'signalling signalled' }).forEach(([k, v]) => v.split(' ').forEach(x => { IRR[x] = k; }));
   // o'zagi boshqa so'z bilan bir xil chiqib qoladiganlar: note/not, news/new, plane/plan, care/car, interesting/interest, here/her, known/know, friendly/friend, likely/like
   Object.assign(IRR, { note: 'notez', notes: 'notez', news: 'newz', plane: 'airplane', planes: 'airplane', care: 'carez', cares: 'carez', caring: 'carez', interesting: 'interestingz', here: 'herez', known: 'known', friendly: 'friendlyz', likely: 'likelyz', lately: 'latelyz', hardly: 'hardlyz', nearly: 'nearlyz' });
   const DIG = { 1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten', '1st': 'first', '2nd': 'second', '3rd': 'third' };
@@ -21,7 +25,8 @@ const Engine = (() => {
       if (/ied$|ies$/.test(s) && s.length > 4) s = s.slice(0, -3) + 'y';
       else if (/(ss|x|z|ch|sh)es$/.test(s)) s = s.slice(0, -2);
       else if (/[^sui]s$/.test(s) && s.length > 3) s = s.slice(0, -1);
-      if (/ly$/.test(s) && s.length > 5) s = s.slice(0, -2);
+      if (/ily$/.test(s) && s.length > 5) s = s.slice(0, -3) + 'y';                                   // easily -> easy
+      else if (/ly$/.test(s) && s.length > 5) s = s.slice(0, -2);
       const m = s.match(/^(.*[aeiouy].*?)(ing|ed)$/);
       if (m && m[1].length >= 3) { s = m[1]; if (/([^aeiouls])\1$/.test(s)) s = s.slice(0, -1); }
       if (s.length > 3) s = s.replace(/e$/, '');
@@ -30,7 +35,7 @@ const Engine = (() => {
   }
   const STOP = new Set('the a an of to for in on at is are be been was were by with and or that this it its their his her your our my they you we i he she from as so very can will would which who when if'.split(' '));
   function expand(s) {
-    return apos(s.toLowerCase()).replace(/\bcan't\b|\bcan not\b/g, 'cannot').replace(/\bwon't\b/g, 'will not').replace(/n't\b/g, ' not')
+    return apos(s.toLowerCase()).replace(/\b(do|does|did|is|are|was|were|has|have|had|should|could|would|must|need|ca|wo)nt\b/g, "$1n't").replace(/\b(that|there|he|she|what)s\b(?= (?:a|an|the|not|very|why|when|how|good|important)\b)/g, "$1's").replace(/\bcan't\b|\bcan not\b/g, 'cannot').replace(/\bwon't\b/g, 'will not').replace(/n't\b/g, ' not')
       .replace(/'re\b/g, ' are').replace(/'ll\b/g, ' will').replace(/'ve\b/g, ' have').replace(/\bi'm\b/g, 'i am').replace(/'d\b/g, ' would')
       .replace(/\b(it|he|she|that|there|what|who|let)'s\b/g, '$1 is').replace(/%/g, ' percent').replace(/\$/g, ' dollar ').replace(/&/g, ' and ')
       .replace(/\bper cent\b/g, 'percent').replace(/(\w)'s?\b/g, '$1').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -46,9 +51,9 @@ const Engine = (() => {
   const push = (M, k, v) => { const a = M.get(k); if (!a) M.set(k, [v]); else if (!a.includes(v)) a.push(v); };
   const NE = new Set(), CLS = new Map(), SETS = {}, ALIAS = {};
   LX.NEQ.forEach(([a, b]) => { NE.add(stem(a) + '|' + stem(b)); NE.add(stem(b) + '|' + stem(a)); });
-  LX.SYN.forEach((ws, i) => ws.forEach(w => push(CLS, stem(w), i)));
+  [...LX.SYN, ...LX.DER].forEach((ws, i) => ws.forEach(w => push(CLS, stem(w), i)));
   Object.keys(LX.SET).forEach(k => { SETS[k] = new Set(LX.SET[k].split(' ').map(stem)); });
-  Object.keys(LX.ASR).forEach(k => { ALIAS[k] = stem(LX.ASR[k]); });
+  [LX.ASR, LX.AGT].forEach(O => Object.keys(O).forEach(k => { ALIAS[k] = stem(O[k]); }));
   const near = (a, b) => Math.min(a.length, b.length) >= 6 && lev1(a, b) && !NE.has(a + '|' + b);
   const eq = (a, b) => a === b || near(a, b);
   const NEG = new Set('not no never cannot without nobody none nothing nor neither'.split(' '));
@@ -162,6 +167,36 @@ const Engine = (() => {
     }
     return false;
   }
+  /* Teskari maslahat: "they should NOT send invoices quickly", namunaviy javobda esa "they should send invoices quickly".
+     "should not / must not / do not need to / cannot" dan keyingi fe'l va uning to'ldiruvchisi namunada inkorsiz aytilgan bo'lsa – ma'no teskari.
+     "should not keep too much stock" (namunada "avoid keeping…") yoki "should not lie" (namunada yo'q) – xato emas */
+  const REVC = new WeakMap(), STOPQ = /^(but|because|so|who|which|that|if|when|than|unless|until|and|or|while|although|then|also)$/, LESS = /^(not|no|never|avoid|without|stop|instead|cannot|less|nobody|prevent|difficult|hard|unless|if|refuse)$/;
+  const body = (T, i, n) => { const L = []; for (let k = i; k < T.length && k < i + 9 && L.length < n; k++) { if (STOPQ.test(T[k].r)) break; if (!FW.has(T[k].r) && !/^(really|usually|always|quickly|carefully|clearly|well|often|very|all|every)$/.test(T[k].r)) L.push(k); } return L; };
+  const SALB = /\b(not|no|never|without|cannot|avoid|less|lack|lose|loss|risk|bad|poor|problem|late|damage|mistake|conflict|debt|too|reduce|cut|waste|unnecessary|empty|stress|difficult|expensive|fear|afraid|nervous|lie|lying|brib|pollut|corrupt|harm|hidden|fail|wrong|delay|weak|disadvantage|rude|interrupt|argu|hide|cheat|steal|fake|crisis|unfair|only|long|many|much|all|lazy|ignore|forget|slow|boring|same|one|everything|just|depend)\w*/;
+  function reversed(item, T, low, ideas) {
+    if (!item.a || !/\b(not|never|cannot|no need)\b/.test(low) || !/^(how|what|which|why|describe)\b/i.test(item.q)) return [];
+    let M = REVC.get(item.k); if (!M) REVC.set(item.k, M = item.a.map(x => tokensEn(x).toks));
+    const can = /^(how|what)\b.*\bcan\b/i.test(item.q), r = i => T[i] ? T[i].r : '', out = [];
+    for (let i = 0; i < T.length; i++) {
+      let a = -1, k = i + 1;
+      if (/^(not|never)$/.test(r(i)) && /^(should|must|ought)$/.test(r(i - 1))) a = i - 1;
+      else if (r(i) === 'not' && /^(need|necessary|important|useful|required)$/.test(r(i + 1))) { a = i; k = i + 2; }
+      else if (r(i) === 'not' && r(i + 1) === 'have' && r(i + 2) === 'to') { a = i; k = i + 3; }
+      else if (r(i) === 'no' && r(i + 1) === 'need') { a = i; k = i + 2; }
+      else if (r(i) === 'cannot' && can && ![1, 2, 3, 4, 5].some(z => /^(if|when|because|who|which|that|without|so)$/.test(r(i - z)))) a = i;
+      if (a < 0 || /^(only|just|always|necessarily)$/.test(r(k))) continue;
+      // inkordan keyingi bo'lak: fe'l va uning to'ldiruvchisi. Namunada yo'q aniqlovchi so'z bo'lsa ("should not use OLD trucks", "…WITHOUT analysis") – bu teskari maslahat emas
+      let end = k - 1; while (end + 1 < T.length && end < k + 6 && !STOPQ.test(r(end + 1)) && !(end >= k && /^(i|you|he|she|it|we|they)$/.test(r(end + 1)))) end++;
+      const span = T.slice(k, end + 1).map(t => t.r).join(' ');
+      if (/^(if|when|unless|until|that|which|who|than)$/.test(r(end + 1)) || /\b(without|only|too|just|all|every|everything|same|one|alone|never|not|no|longer|forget|ignore|stop|before|after|until)\b/.test(span)) continue;
+      const C = body(T, k, 6).filter(z => z <= end); if (!C.length) continue;
+      const fits = L => { const un = C.slice(1).filter(z => !L.some(y => same(y, T[z]))).length; return C.length === 1 || (un < C.length - 1 && un <= (C.length > 3 ? 1 : 0)); };
+      const model = M.some(m => m.some((t, x) => same(t, T[C[0]]) && C.length > 1 && !m.slice(Math.max(0, x - 4), x).some(y => LESS.test(y.r)) && fits(m.slice(x + 1, x + 9))));
+      const idea = !model && r(i) !== 'cannot' && !SALB.test(span) && ideas.some(x => !SALB.test(x.label.toLowerCase()) && x.hits.some(h => h.p.includes(C[0]) && !h.a.neg && !SALB.test(h.a.k.map(t => t.r || '').join(' ')) && C.every(z => h.p.includes(z))));
+      if (model || idea) out.push([a, C[C.length - 1], end]);
+    }
+    return out;
+  }
   /* Topilgan so'zlar orasida inkor bormi: "makes a decision together, NOT one person" */
   const between = (T, h) => { const a = Math.min(...h), b = Math.max(...h); for (let i = a + 1; i < b; i++) if (!h.includes(i) && NEG.has(T[i].r) && !/^(only|just)$/.test(T[i + 1].r)) return true; return false; };
   const FW = new Set([...STOP, ...'not but because more some also then than about into do does did have has had many much other out up no if there these those what how why where could should may might must am all any only such through between'.split(' ')]);
@@ -179,6 +214,17 @@ const Engine = (() => {
     const ok = !k ? false : /A/.test(k) ? KREL.test(x) || (x === 'or' && /A/.test(KW[r(i + 2)] || '') && KREL.test(r(i + 3))) : k === 'M' ? x && !/^(is|are|was|will|can|goes|go|comes|become|becomes|loses|lose|gets|get|of|has|have|changes|rises|falls|and)$/.test(x) : k === 'P' ? /^(where|which|that|for|to|in|of|on)$/.test(x) : k === 'T' ? /^(that|which|you|we|a|the|company|companies)$/.test(x) : true;
     return ok ? [k, i] : null;
   }
+  /* Gapmi yoki quruq so'zlar ro'yxatimi. "one company buys another company" da yordamchi so'z yo'q, lekin fe'l bor – bu gap.
+     Fe'l bo'lishi va fe'lsiz-yordamchisiz bo'lak olti so'zdan oshmasligi kerak. Ot ham bo'la oladigan so'z (work, cost) faqat egadan keyin yoki gap boshida fe'l */
+  const DET = /^(the|a|an|of|this|that|its|their|your|my|our|his|her)$/;
+  function clause(T) {
+    const n = T.length; let v = 0, run = 0, max = 0;
+    T.forEach((t, i) => {
+      const z = GR.verb(t.r), p = i ? T[i - 1].r : '', is = z === 2 || (z === 1 && i < n - 1 && (!i || GR.agent(p) || (FW.has(p) && !DET.test(p))));
+      if (is) v++; if (is || FW.has(t.r)) run = 0; else max = Math.max(max, ++run);
+    });
+    return v >= Math.max(1, n / 8) && max <= 6;
+  }
   const gramMemo = new Map();
   function grammar(text) {
     if (gramMemo.has(text)) return gramMemo.get(text);
@@ -194,11 +240,15 @@ const Engine = (() => {
     const ideas = item.k.map((alts, i) => {
       const x = { label: label(alts[0]), alts, wt: item.kw ? item.kw[i] : 1, cr: 1, must: f[i] === '!', ex: f[i] === '+', ok: false, at: [], hits: [] }, cr = item.cr && item.cr[i];
       if (!blank) group(alts).some((a, z) => {
-        for (const p of find(a, T, a.op ? me : m)) if (!(x.must && !isQ && !a.neg && denied(T, Math.min(...p)))) x.hits.push({ p, c: cr ? cr[z] / 9 : 1 });
+        for (const p of find(a, T, a.op ? me : m)) if (!(x.must && !isQ && !a.neg && denied(T, Math.min(...p)))) x.hits.push({ p, a, c: cr ? cr[z] / 9 : 1 });
         return !cr && x.hits.length > 7;
       });
       if (cr) x.hits.sort((a, b) => b.c - a.c);
       return x;
+    });
+    const warn = !isQ || blank ? [] : reversed(item, T, low, ideas).map(([a, b, e]) => {
+      ideas.forEach(x => { x.hits = x.hits.filter(h => !h.p.some(z => z > a && z <= e)); });
+      return { t: words.slice(T[a].w, T[b].w + 1).join(' ').replace(/[.,;:!?]+$/, ''), a: T[a].w, b: T[b].w };
     });
     // Har bir fikrning o'z so'zi bo'lishi kerak: bitta so'z ikki fikrga hisoblanmaydi
     const assign = () => {
@@ -220,13 +270,17 @@ const Engine = (() => {
       const t = msg || `Diqqat: “${label(alts[0])}” – ma’noni teskari qiladi.` + (i >= 0 ? ` Asosiy fikr: “${ideas[i].label}”.` : ''); if (!traps.includes(t)) traps.push(t);
     });
     if (!isQ && !blank && KINDS[item.q]) { const z = kind(T, me), K = KINDS[item.q]; if (z && ![...z[0]].some(c => K.includes(c))) { traps.push(`Diqqat: siz ${KN[z[0][0]]}ni ta’rifladingiz, bu ibora esa ${KN[K[0]]}ni bildiradi.`); bad.push([T[z[1]].w, T[z[1]].w]); } }
+    // bitta teskari maslahat – fikr hisoblanmaydi va eslatma chiqadi; ikkita va undan ko'p bo'lsa – javobning ma'nosi teskari
+    warn.forEach(w => { bad.push([w.a, w.b]); w.m = `Diqqat: “${w.t}” – maslahat teskari aytildi, shuning uchun bu fikr hisoblanmadi.`; });
+    if (warn.length > 1) traps.push(...warn.splice(0).map(w => w.m));
     if (wrong.size) { ideas.forEach(x => { x.hits = x.hits.filter(h => !inside(h.p, wrong)); }); assign(); }
+    const phrase = ideas.some(x => x.ok && x.h.p.length > 1);
     ideas.forEach(x => { if (x.ok) { x.at = [...new Set(x.h.p.map(p => T[p].w))].sort((a, b) => a - b); x.cr = x.h.c; } delete x.hits; delete x.h; delete x.top; });
     // uch so'zli bo'laklar takrorlansa, uzunlik oshmaydi
     const tri = new Set(); for (let i = 0; i + 2 < n; i++) tri.add(T[i].r + ' ' + T[i + 1].r + ' ' + T[i + 2].r);
-    const nx = n < 3 ? n : Math.min(n, tri.size + 2), list = nx >= 5 && T.filter(t => FW.has(t.r)).length / n < (nx >= 8 ? 0.2 : 0.1);
-    const r = finish({ item, ideas, errs: raw === 2 ? [] : grammar(text).slice(), traps, bad, list, words, n, nx, isQ, text });
-    if (!raw && !blank && n > 3 && ((r.other = another(item, text, r.score)) || (r.vague = r.score >= 60 && vague(item, text)))) finish(r);
+    const nx = n < 3 ? n : Math.min(n, tri.size + 2), few = T.filter(t => FW.has(t.r)).length / n, list = (nx >= 5 ? few < (nx >= 8 ? 0.2 : 0.1) : !isQ && n > 2 && !few && !phrase && !/[’'`]s\b/.test(text)) && !clause(T);
+    const r = finish({ item, ideas, errs: raw === 2 ? [] : grammar(text).slice(), traps, warn: warn.map(w => w.m), bad, list, words, n, nx, isQ, text });
+    if (!raw && !blank && n > 3 && ((r.other = another(item, text, r.score)) || (r.vague = r.score >= 60 && !(r.score >= 90 && feats(text).size < 2) && vague(item, text)))) finish(r);
     return r;
   }
   /* Savolda 4 ta aniq fikr to'liq ball beradi (fikri kam savolda – 70 foizi) va har bir fikrga kamida 5 ta so'z kerak; iborada ta'rif fikrlarining 75 foizi */
@@ -292,7 +346,7 @@ const Engine = (() => {
   const ASIDE = /\b(?:(?:it|this|which) is )?(?:the )?opposite (?:of|is|to) (?:a |an |the )?\w+(?: \w+)?|\b(?:(?:it|this) is )?not (?:the )?same (?:as|thing as) (?:a |an |the )?\w+(?: \w+)?|\bunlike (?:a |an |the )?\w+(?: \w+)?|\b(?:it|this) is not (?:a|an|the) \w+/gi;
   function another(item, text, own) {
     const B = BANK[item.t]; if (!B || B.L[item.id] === undefined) return null; text = text.replace(ASIDE, ' ');
-    const S = sims(B, item.t === 'q', text), me = S.s[item.id];
+    const S = sims(B, item.t === 'q', text), me = S.s[item.id]; if (own >= 90 && feats(text).size < 2) return null;   // "checking how good something is"
     for (const i of S.top) {
       if (i === item.id || me >= S.s[i] * B.th || kin(item.q, B.L[i].q)) continue;
       if (!S.raw.has(i)) S.raw.set(i, evalEn({ ...B.L[i], t: item.t }, text, true).score);

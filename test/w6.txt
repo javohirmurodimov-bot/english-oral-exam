@@ -1,0 +1,185 @@
+0|it is when government removes taxes and limits on trade so countries can trade freely
+1|it is the area of business where companies sell goods to foreign countries
+2|rules that limit how many foreign goods can come into the country
+3|it is something special in your product that other companies dont have
+4|it is a system of companies in different countries which make and deliver products together
+5|it is size of something like length width and height
+6|when country buys more from abroad than it sells
+7|it is when you buy or sell something and pay money
+8|when countries join their economies and trade without borders
+9|to give an idea or plan to other people
+10|a person who opens his own business and takes risk
+11|abilities that you need to start and run a business like leadership and creativity
+12|a person who has shares of a company and gets part of profit
+13|it is how many percent of the market one company has
+14|a company which is controlled by another bigger company
+15|when business becomes bigger for example opens new shops or goes to new markets
+16|a shop or person who sells goods directly to customers
+17|it is a long term plan of company to reach its goals
+18|a company that makes products in a factory
+19|the main office of a company where bosses work
+20|when the money of a country becomes cheaper compared to other currencies
+21|when something goes up and down all the time like prices
+22|the price of one currency in another currency
+23|changing one thing into another for example dollars into soums
+24|a place where people and banks buy and sell different currencies
+25|a company that works in many countries
+26|when currency becomes stronger and costs more than before
+27|it means not changing much and staying the same
+28|it is how much money you can lose in a business
+29|to become less or smaller
+30|things that a company owns and they have value like buildings and money
+31|things that you can quickly turn into cash
+32|debts that are not paid yet
+33|profit that company keeps for itself and doesnt give to shareholders
+34|all money that company must pay to others like loans
+35|profit from main business before paying interest and tax
+36|all goods and materials that company has in the warehouse
+37|all the money company gets from selling products
+38|a loan from bank to buy a house
+39|it is sales minus the cost of making the goods
+40|bank checks if a person can pay back the loan
+41|money that you borrowed and must give back
+42|what the insurance company will pay for if something bad happens
+43|money that stays in company after paying all expenses
+44|finding possible dangers and trying to reduce them
+45|an organisation that collects information about how people pay their loans
+46|a score that shows how good you are at paying debts
+47|when company spends more money than it earns
+48|it is duty to pay money to somebody
+49|the process of buying things that company needs
+50|a company that gives materials or goods to other companies
+51|when something stops delivery of goods for example war or bad weather
+52|a company that buys a lot of goods and sells them to shops
+53|controlling how many goods we have in the warehouse and when to order more
+54|natural things that we use to make products like cotton or oil
+55|the system of shops and warehouses that brings products to customers
+56|when company pays another company to do some work for it
+57|a big building where goods are kept
+58|percent of sales that is left after paying for the production
+59|money that company spends every day for work like rent and salaries
+60|money that you spend to make something or to run business
+61|the profit after all costs and taxes are paid
+62|money that people and companies must pay to the government
+63|how much profit you get from the money you invested
+64|money that business spends on rent salary and other things
+65|a prediction about how much money company will earn and spend in future
+66|the total sales of a company in one year
+67|diplomas and certificates that show you can do a job
+68|extra things you get from work besides salary like insurance or free lunch
+69|skills that you can use in different jobs
+70|something that you must do or take care of
+71|when you move to better position in your job
+72|to send your cv and ask for work in a company
+73|the steps of finding and choosing new workers
+74|when old people stop working and get pension
+75|the best people who are chosen for the interview
+76|when company keeps its workers and they dont leave
+77|money that investors give to new companies with big potential
+78|to make your company official with government documents
+79|when company enters a new market and gets customers there
+80|a person who owns and runs business alone
+81|the chance that your new business fails and you lose money
+82|a discussion where two sides try to reach an agreement
+83|documents which you need for law or government
+84|when two companies join and become one
+85|money that business borrows from bank and returns with interest
+86|when one company buys another one
+87|levels of people in company from boss to workers
+88|rules about what clothes to wear at work
+89|main principles and beliefs of a company
+90|the top boss of a company
+91|how much workers care about their job and want to do it well
+92|a person who works together with you on a project
+93|when people of different age culture and gender work together
+94|a task that your boss or teacher gives you
+95|how people act and work with each other in a company
+96|a student who works in a company for short time to get experience
+97|a contract between franchisor and franchisee with rules and payments
+98|the company that sells the right to use its brand
+99|when people see a logo and know which company it is
+100|a person who pays to use the name and system of big company
+101|the right to do business in one area and nobody else from the brand can open there
+102|to get money from bank which you must pay back
+103|money that franchisee pays for using the brand
+104|money you pay regularly to franchisor for help and managing
+105|copying a successful business in another place
+106|to look for a building or office for your business
+107|a list of topics to discuss in a meeting
+108|to spend time and talk with other people for fun
+109|tasks that people must do after the meeting
+110|an idea that you offer to somebody
+111|finding a peaceful way to end an argument
+112|a way of doing something or dealing with a problem
+113|everything that is said and done in a meeting and written down
+114|to interrupt someone when he is working
+115|when the whole team decides together
+116|to be responsible for something and control people
+117|dividing customers into groups by age income or interests
+118|how well people know the brand
+119|how much people can buy with their money
+120|the group of people that company wants to sell to
+121|how company wants people to see its brand compared to others
+122|a series of ads and events to sell more product
+123|when people tell their friends about a product
+124|the thing that makes product different and better than competitors
+125|the person who really uses the product
+126|a speech that tries to make people agree with you
+127|things that you notice when you watch something carefully
+128|when listeners are interested and take part in the talk
+129|extra information at the end of a report or book
+130|facts and numbers that prove your idea
+131|to organise and do something like a survey or meeting
+132|the most important idea you want people to remember
+133|advertising letters sent to many people at the same time
+134|showing information with pictures charts or graphs
+135|checking how good something is
+136|the feeling when you are a little angry
+137|the ability to do your job well
+138|bad feeling when you cannot do what you want
+139|feeling of saying thank you to someone who helped you
+140|when problem becomes bigger or you send it to the higher boss
+141|the person who had your job before you
+142|making somebody believe or do something
+143|how much work you have to do
+144|a meeting where boss tells how well you worked this year
+145|when person is not polite to others
+146|how much damage we do to nature
+147|using old things and waste to make new products
+148|growing today without harming future generations
+149|to make the shares of company more expensive for owners
+150|buying materials from suppliers who treat workers well and protect nature
+151|to try very hard to get something
+152|how company actions change life of people in society
+153|controlling and organising people and work in a company
+154|gas from cars and factories that makes air dirty and climate hot
+155|to keep something in good condition
+156|when happy customer brings a new client to the company
+157|when the same customers buy again
+158|people who come back and buy again from you
+159|to send goods to customers
+160|to listen to unhappy customers and solve their problems
+161|to return money to customer when he doesnt like product
+162|to ask company to send you goods
+163|to phone someone back who called you before
+164|a question when customer wants to know about price or product
+165|how good the service is for customers
+166|organising transport of goods for other companies
+167|asking somebody again and again to pay or to do something
+168|how many goods can fit in the warehouse
+169|the money you still have to pay
+170|checking documents at the border so goods can enter the country
+171|not paid or not done on time
+172|the day when goods arrive to customer
+173|a paper that shows what you bought and how much you must pay
+174|when goods go back from customer to the seller
+175|to take money out of bank account
+176|small group of people who talk about a product and give opinions
+177|to communicate and work with other people or departments
+178|doing something to make another person angry
+179|very strong anger
+180|something that is not damaged easily for example by water
+181|it can break down naturally and doesnt harm nature
+182|to throw away things you dont need
+183|dirty water from factories that goes to the river
+184|skin of fruits and vegetables that we throw away
