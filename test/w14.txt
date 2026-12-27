@@ -1,0 +1,555 @@
+0|making trade between countries freer
+0|when a government opens its market to foreign goods
+0|getting rid of customs taxes so trade is easier
+1|companies that sell abroad
+1|the sphere of selling our products to foreign buyers
+1|work connected with sending goods to other countries
+2|when a government does not let many foreign products in
+2|limits on what can be brought into a country
+2|laws that make importing harder
+3|what makes your product better than others
+3|the reason customers choose you and not your competitor
+3|a feature that nobody else has
+4|a chain of companies around the world that make and move products
+4|factories suppliers and shops in many countries connected with each other
+4|partners all over the world who supply parts and goods
+5|how long wide and high something is
+5|the size of a product
+5|numbers that tell you how big something is
+6|when a country buys more from abroad than it sells
+6|spending more on foreign goods than you earn from exports
+6|when exports are smaller than imports
+7|one act of buying or selling
+7|when you pay money and get goods
+7|a deal where money changes hands
+8|when countries make their economies closer
+8|countries join together to trade more easily
+8|like the european union where countries have a common market
+9|to say your idea to others
+9|to offer a plan to someone
+9|to put forward a suggestion
+10|somebody who opens their own company
+10|a businessman who is not afraid of risk
+10|a person with a new business idea who starts a company
+11|things you must be good at to run a business
+11|being creative and able to lead and take risks
+11|qualities that help a person to open a company
+12|a person who has part of a company
+12|somebody who bought shares
+12|one of the owners of a company
+13|what part of all sales belongs to your company
+13|how big your company is in the market compared to others
+13|your percent of the market
+14|a small company that belongs to a big one
+14|a daughter company
+14|a firm owned by a parent company
+15|when a firm gets bigger
+15|opening new offices and entering new markets
+15|growing your company
+16|a shop owner who sells to ordinary people
+16|someone who sells products to final buyers
+16|a store where people buy things
+17|the main plan of a company for the future
+17|how a company wants to reach its aims
+17|big decisions about where the company is going
+18|a firm that produces things
+18|someone who makes goods in a factory
+18|a producer of goods
+19|the central office of a business
+19|where the bosses of a company work
+19|the main building of a company
+20|when money becomes weaker
+20|when a currency loses its value
+20|when you need more soums to buy one dollar
+21|when something goes up and down all the time
+21|constant changes in price
+21|not staying at the same level
+22|how many soums you pay for one dollar
+22|the price of foreign money
+22|how much your money is worth in another currency
+23|when you change something into a different form
+23|exchanging one currency for another
+23|turning dollars into euros
+24|a place where currencies are traded
+24|where banks buy and sell foreign money
+24|the market for dollars euros and other money
+25|a company with offices in different countries
+25|a big firm that does business around the world
+25|a corporation like coca cola that operates in many countries
+26|when a currency gets stronger
+26|when money goes up in value
+26|when the national currency becomes more expensive
+27|not changing
+27|something that stays the same
+27|steady and firm
+28|how much you can lose
+28|the risk of losing money
+28|the money a business puts at risk
+29|to get smaller
+29|to fall or go lower
+29|when a number becomes less
+30|everything a business has
+30|property money and equipment of a company
+30|valuable things that belong to a company
+31|money you can use immediately
+31|things that are easy to turn into cash
+31|cash and money in the bank
+32|money you have not paid back yet
+32|bills that are still not paid
+32|debts that you still owe
+33|profit that is not given to shareholders
+33|money the business saves from its profit
+33|profit the company keeps to invest again
+34|what a company owes
+34|all the debts of a business
+34|money that must be paid to others
+35|money earned from the main business
+35|profit before tax and interest
+35|what is left after everyday running costs
+36|all the products in a warehouse
+36|goods waiting to be sold
+36|the stock of a shop
+37|all the money that comes into a business
+37|what a company earns from sales
+37|total income before costs
+38|money you borrow to buy a flat
+38|a long loan for a home
+38|when the bank gives you money for a house
+39|sales minus production costs
+39|money left after you pay for making the goods
+39|revenue less the cost of the products
+40|checking whether someone can repay a loan
+40|when a bank looks at your credit history
+40|finding out if it is safe to lend money to a client
+41|money you borrowed and must return
+41|what you owe
+41|something you have to pay back
+42|what your insurance will pay for
+42|protection against accidents and losses
+42|the risks that an insurance policy includes
+43|what a business earns after costs
+43|money a company makes
+43|income minus all expenses
+44|finding dangers and planning how to avoid them
+44|trying to make risks smaller
+44|how a company deals with possible problems
+45|a company that checks if people pay their debts
+45|an organisation that gives credit scores
+45|a firm that keeps credit histories
+46|a score that shows how reliable a borrower is
+46|a number that tells banks if you pay your debts
+46|points for how well you repay loans
+47|when a business loses money
+47|when you spend more than you earn
+47|money that a company has lost
+48|a duty to pay money
+48|when you must pay a debt by law
+48|money you are responsible for paying
+49|finding suppliers and buying what the company needs
+49|the purchasing of materials
+49|when a company gets goods from suppliers
+50|a firm that sells you materials
+50|someone who provides products to a business
+50|a company you buy goods from
+51|when goods cannot arrive because of a problem
+51|a break in deliveries
+51|when something stops products getting to shops
+52|a company that buys a lot and sells it to shops
+52|someone who sells goods in big amounts
+52|a business between the factory and the retailer
+53|checking how many products you have
+53|making sure there is enough stock
+53|keeping control of goods in the warehouse
+54|things like wood and cotton that we make products from
+54|natural substances used in a factory
+54|what products are made of
+55|how goods get to customers
+55|warehouses and transport that bring products to shops
+55|the system for delivering products
+56|giving some of your work to another company
+56|paying outsiders to do a job
+56|when a different firm does part of your work
+57|a place to keep products
+57|a large building with goods inside
+57|where stock is stored
+58|gross profit in percent
+58|how many percent of sales is gross profit
+58|the share of revenue left after production costs
+59|daily costs of a business
+59|money for rent wages and electricity
+59|what you spend to keep the business running
+60|money you must spend
+60|what you pay to make a product
+60|expenses of a business
+61|final profit after everything is paid
+61|the money you really have after tax and costs
+61|what remains when all expenses are taken away
+62|part of your income that goes to the state
+62|payments that everybody must make to the government
+62|money the state collects from people
+63|how much money you make from an investment
+63|profit compared with what you put in
+63|what you get back from the money you spent
+64|what you spend
+64|money that goes out of a business
+64|payments for things like rent and food
+65|guessing how much money the company will make
+65|a plan of future income and spending
+65|what a company expects to earn next year
+66|the total sales of a company in a year
+66|all money from sales in a period
+66|how much a business sells in a year
+67|a degree or diploma for your job
+67|exams and courses that let you do a job
+67|proof that you have the knowledge for a job
+68|extra things you get at work besides your salary
+68|free lunch insurance or a company car
+68|what a company gives workers in addition to pay
+69|abilities you can take from one job to another
+69|skills useful in any job
+69|things like teamwork that you can use everywhere
+70|something you must do
+70|a duty at work
+70|when you have to take care of something
+71|going up in your job
+71|getting a higher position step by step
+71|when you get promoted at work
+72|to ask a company to hire you
+72|to send your cv to an employer
+72|to fill in a form because you want a position
+73|finding and hiring new people
+73|interviews and tests to choose a worker
+73|how a company chooses new staff
+74|when an old person stops working
+74|the time after you finish your career
+74|leaving your job at sixty
+75|people chosen for the interview
+75|the best people from all who applied
+75|a few applicants picked from many
+76|when workers stay in the company
+76|stopping good employees from leaving
+76|making people want to stay at work
+77|money for a new risky business
+77|when investors put money in startups
+77|financing for young companies with big potential
+78|to make your company official
+78|to put a new firm on the government list
+78|to get legal documents for a new company
+79|getting into a new market
+79|when a product becomes popular in a new market
+79|starting to sell where you did not sell before
+80|one person who has his own business
+80|a business with only one owner
+80|someone who works for himself and is responsible for everything
+81|the chance that your new business fails
+81|you can lose your money when you open a company
+81|danger of losing what you invested in your business
+82|talking to reach a deal
+82|when two sides discuss a price
+82|a conversation to find an agreement
+83|forms you must fill in
+83|documents for the government
+83|all the papers you need for customs or a bank
+84|when two firms join
+84|two companies become one
+84|combining two businesses into a single one
+85|money a company takes from a bank
+85|borrowed money for your business
+85|credit for a company that must be returned
+86|when a big company buys a small one
+86|taking over another firm
+86|getting control of another company
+87|who is the boss of whom
+87|different levels from director to workers
+87|the order of power in a company
+88|rules about clothes at work
+88|what you are allowed to wear in the office
+88|when you must wear a suit to work
+89|what a company believes in
+89|principles important for a company
+89|ideas like honesty and respect that a firm follows
+90|the boss of the whole company
+90|the person who runs the company
+90|the highest manager
+91|how much workers care about their job
+91|when employees are interested in what they do
+91|staff who are motivated and work with energy
+92|someone you work with on a project
+92|a partner in work
+92|a person who helps you create something together
+93|different kinds of people working together
+93|men and women of all ages and nationalities in one office
+93|when a company hires people from different cultures
+94|a task you have to do
+94|work your boss gives you
+94|homework or a job given by someone
+95|how people act at work
+95|the way workers behave in a company
+95|studying how groups and individuals act in a firm
+96|a student who works for a short time to learn
+96|a young worker getting experience
+96|someone who practises in a company before a real job
+97|a legal document between the brand owner and the person who buys the right
+97|a contract about using a brand
+97|rules and fees signed by franchisor and franchisee
+98|the owner of the brand who sells the licence
+98|a company that lets others use its name
+98|mcdonalds that gives people the right to open its restaurants
+99|when customers know your logo
+99|when people see a logo and know the company
+99|how easily people identify a brand
+100|a person who opens a business under a famous name
+100|someone who pays to use a brand
+100|the buyer of a franchise
+101|you can sell only in your region
+101|the right to work in one area
+101|when nobody else can open the same franchise in your city
+102|to borrow money
+102|to take credit from a bank
+102|to get money you will return with interest
+103|what you pay to use a famous brand
+103|payments from the franchisee to the franchisor
+103|money for buying a franchise
+104|money you pay for running something
+104|a payment to people who manage your business
+104|what you pay every month for support and control
+105|repeating a successful business in a new place
+105|opening the same kind of business again
+105|using the same system in many places
+106|to look for an office or a shop
+106|to find a place for your business
+106|to choose a building where you will work
+107|what we will talk about at the meeting
+107|a list of points to discuss
+107|the programme of a meeting
+108|to talk to people and make friends
+108|to go out and meet people
+108|to chat with others at a party
+109|jobs to do after a meeting
+109|what everybody must do after the discussion
+109|decisions about who does what
+110|an idea
+110|something you advise
+110|a plan you offer to other people
+111|ending an argument
+111|helping people to agree again
+111|finding a way to stop a fight between workers
+112|a way to do something
+112|how you deal with a problem
+112|a method
+113|everything people say and do at a meeting
+113|what happens during a meeting
+113|the written record of a meeting
+114|to stop someone when they are busy
+114|to bother a person
+114|to make noise when somebody works
+115|deciding together as a team
+115|when the whole group makes a choice
+115|everyone gives opinions and then they decide
+116|to be the boss
+116|to control something
+116|to be responsible for a team
+117|splitting customers into groups
+117|when you divide people by age or income
+117|sorting buyers who have similar needs
+118|how well people know your brand
+118|when customers remember your company name
+118|people have heard about your product
+119|how much money people have to spend
+119|what customers can afford
+119|the ability of people to buy things
+120|people you want to sell to
+120|the customers your product is made for
+120|a certain group of buyers for example teenagers
+121|the place of your brand in customers minds
+121|how people see your brand next to others
+121|showing that your brand is different from competitors
+122|adverts to sell more
+122|a series of ads for a product
+122|when a company advertises something for a few weeks
+123|when friends recommend something
+123|people talk about your product to each other
+123|free advertising from happy customers
+124|what only your product has
+124|something special that competitors do not offer
+124|the thing that makes customers choose your product
+125|the person who uses the product
+125|the final customer
+125|someone who really uses what you make
+126|a talk that makes people believe you
+126|a speech to convince the audience
+126|when you present so well that people want to buy
+127|things you see and write down
+127|what you notice
+127|comments after watching something carefully
+128|when listeners are interested and ask questions
+128|keeping people active during your talk
+128|how much the public takes part
+129|extra pages at the end of a report
+129|additional information after the main text
+129|the last part of a book with tables
+130|facts that prove your idea
+130|numbers and examples that help your argument
+130|proof
+131|to do a survey
+131|to carry out an interview
+131|to lead a meeting
+132|the main thing you want people to remember
+132|the most important point of your talk
+132|the central idea
+133|letters with advertising sent to many people
+133|ads by post
+133|when a company sends the same advert to thousands of customers
+134|showing data with charts
+134|pictures and graphs instead of words
+134|information in the form of a diagram
+135|deciding how good something is
+135|checking the quality of something
+135|giving your opinion about results
+136|being a little angry
+136|when something makes you nervous
+136|a bad feeling when somebody disturbs you
+137|being able to do something well
+137|good skills and knowledge
+137|when a person does the job well
+138|feeling upset because you cannot do something
+138|when nothing works and you are angry
+138|the feeling when your plans fail
+139|feeling grateful
+139|when you want to thank a person
+139|being thankful for help
+140|to become more serious
+140|when a problem gets worse
+140|to pass a problem to your boss
+141|the person before you in this job
+141|someone who had your position earlier
+141|the last director before the new one
+142|making people agree with you
+142|getting somebody to do what you want by giving reasons
+142|changing someones mind
+143|how much work you have
+143|all the tasks you must do
+143|the quantity of work for one person
+144|when your boss tells you how well you work
+144|a talk about your results at work
+144|a yearly check of an employee
+145|bad manners
+145|when someone is not polite
+145|speaking to people without respect
+146|how much we harm nature
+146|the damage a company does to the environment
+146|our effect on the planet
+147|using old things again
+147|making new products from rubbish
+147|when plastic is processed and used again
+148|growing without harming nature
+148|development that thinks about future generations
+148|using resources so that our children also have them
+149|to make shares more expensive
+149|to bring more money to the owners
+149|making the company worth more for investors
+150|buying from honest suppliers
+150|getting materials without child labour
+150|when a company checks that its suppliers treat people well
+151|to try really hard
+151|to do your best
+151|to work hard to reach something
+152|how a company changes peoples lives
+152|the effect on society
+152|good or bad results for the community
+153|running a company
+153|planning and leading people
+153|the people who control a business
+154|gases from cars and factories
+154|co2 that goes into the air
+154|dirty gas that makes the planet warmer
+155|to keep something working
+155|to look after equipment
+155|to keep at the same level
+156|when a client recommends you to a friend
+156|a new customer who comes because of an old one
+156|telling your friends to use a company
+157|when customers come back again
+157|clients who buy more than once
+157|sales to the same customers
+158|people who buy from you again
+158|loyal clients
+158|customers who come back
+159|to send goods to a buyer
+159|to deliver an order
+159|to transport products to customers
+160|to help unhappy clients
+160|to answer customers who are not satisfied
+160|to solve problems that customers tell you about
+161|to give money back
+161|to return money for a bad product
+161|to pay back a customer who returns goods
+162|to ask for goods
+162|to tell a shop what you want to buy
+162|to order something
+163|to phone someone who called you
+163|to call you again later
+163|to ring back
+164|asking for information
+164|a question from a customer
+164|when you want to know more about a product
+165|how good the service is
+165|if customers are happy with the service
+165|how well a company serves people
+166|organising delivery for other companies
+166|a company that arranges transport of goods
+166|sending cargo from one country to another
+167|calling again because someone did not pay
+167|reminding a customer about late payment
+167|asking many times until you get the answer
+168|how much a warehouse can hold
+168|the space for goods in a warehouse
+168|the biggest number of products you can store
+169|money that is still not paid
+169|what you still owe
+169|the rest of a bill you have to pay
+170|getting permission at the border
+170|checking documents so goods can enter the country
+170|when customs lets your goods in
+171|late
+171|not paid on time
+171|something that should be done already
+172|when the goods will arrive
+172|the day you get your order
+172|the date the company promises to bring the product
+173|a bill
+173|a paper that says how much to pay
+173|a document sent to a buyer asking for money
+174|sending products back
+174|when customers return goods
+174|moving goods from the buyer back to the company
+175|to take money out
+175|to get cash from your account
+175|to take cash from an atm
+176|a small group who talk about a product
+176|people a company asks for opinions
+176|customers invited to test and discuss a product
+177|to work and communicate with other people
+177|to connect with another system
+177|to be in contact with another department
+178|making someone angry on purpose
+178|words that make people angry
+178|when you do something to start a fight
+179|very strong anger
+179|when you are extremely angry
+179|losing control because you are furious
+180|not damaged by something
+180|something that does not break easily
+180|not wanting to change
+181|something that breaks down in nature
+181|it disappears naturally and does not harm the environment
+181|material like paper that nature can destroy
+182|to throw away
+182|to get rid of rubbish
+182|to put something in the bin
+183|dirty water from a factory
+183|liquid waste that goes into a river
+183|waste water
+184|skin of fruit
+184|what you take off a potato before cooking
+184|the outside part of vegetables that we throw away

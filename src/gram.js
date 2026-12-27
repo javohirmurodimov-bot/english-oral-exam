@@ -499,7 +499,7 @@ const Gram = (() => {
     w.forEach((y, i) => { const p = w[i - 1], q = w[i + 1];
       if (N(y) || (V.has(y) && !BE.has(y))) { if (seen.has(y) && !NEWN.test(p || '') && w[i - 2] !== 'another') dup++; seen.add(y); }
       if (NC.has(y) && !vb(y) && !pl(y) && !N(q)) { let j = i - 1; while (j >= 0 && (N(w[j]) || isA(w[j]))) j--; if (!DET.has(w[j]) && !NUM.has(w[j])) bare++; }                      // artiklsiz birlikdagi ot
-      if (p && (pl(p) && p !== 'sales' && (N(y) || isA(y)) && !vb(y) || UNC.has(p) && isA(y) || REL.test(p) && (pl(y) || UNC.has(y))) && !/^(and|or)$/.test(q || '') && !/^(what|which|how|many|whose)$/.test(w[i - 2] || '')) jun++;       // "goods other countries"
+      if (p && (pl(p) && p !== 'sales' && (N(y) || isA(y) && !(PREP.has(q) && q !== 'of')) && !vb(y) || UNC.has(p) && isA(y) || REL.test(p) && (pl(y) || UNC.has(y))) && !/^(and|or)$/.test(q || '') && !/^(what|which|how|many|whose)$/.test(w[i - 2] || '')) jun++;       // "goods other countries"
       run = DET.has(y) || PREP.has(y) || CONJ.has(y) || BE.has(y) || GLUE.test(y) ? 0 : run + 1; max = Math.max(max, run); });
     const g = (z.g + w.filter(x => /^(minus|plus|again|using|used)$/.test(x)).length) / n, f = [g, z.s ? 1 : 0, z.k, 5 * bare / n, 5 * dup / n, jun, HEAD.test(w[0]) ? 1 : 0, Math.min(n, 12) / 12, w.filter(y => SMALL.test(y)).length / n, /ing$/.test(w[0]) ? 1 : 0];
     const named = tm.every((y, i) => w[i] === y) && /^(is|are|mean|means|was|shows|happens)$/.test(w[tm.length] || '');
@@ -511,10 +511,17 @@ const Gram = (() => {
     // "borrow money bank", "find place office": fe'l + ikki ot, orasida "from / for / to" yo'q. "increase company value" – qo'shma ot
     const back = /^(again|back|away|together|abroad|alone|well|later|\w+ly)$/.test(w[n - 1]) && w[n - 1] !== 'friendly', noun = x => N(x) || !(/\w\wly$/.test(x) || DET.has(x) || NUM.has(x) || V.has(x) || isA(x) || ADV.has(x) || LINK.has(x) || PREP.has(x) || SUBJ.has(x) || MORE.has(x) || /thing$/.test(x));
     const vnn = n < 5 && !tie && !back && verb(w[0]) > 0 && !/ing$/.test(w[0]) && w.slice(1).filter(noun).length > 1 && !/^(company|waste|market|sales|customer|product|business|bank)$/.test(w[1]);
-    const act = n === 4 && back && !jun && verb(w[0]) > 0;     // "use waste materials again"
-    const no = !named && !act && (vnn || (n === 4 && jun && tie <= 0.25) || cut || (n < 4 ? n === 3 && !tie && (jun > 0 || w.filter((x, i) => noun(x) && (i || !/ing$/.test(x))).length > 1) && (jun > 0 || (!z.s && !(z.b && verb(w[0]) === 2))) : tie < 0.2 && !(z.s && n <= 6 && (NUM.has(w[0]) || whole)) && !(tie && /ing$/.test(w[0]))));
+    const act = back && !jun && (n === 4 && verb(w[0]) > 0 || n === 3 && /ing$/.test(w[0]));     // "use waste materials again", "sending products back"
+    const ger = !cut && n < 9 && /ing$/.test(w[0]) && (w[1] === 'to' || (DET.has(w[1]) && w[1] !== 'one' && w[1] !== 'another')) && !z.k;     // "trying to make risks smaller", "getting a higher position step by step"
+    const doing = !cut && n < 8 && tie > 0 && !jun && !dup && w.some((x, i) => i > 1 && i < n - 1 && /\w\wing$/.test(x) && pl(w[i - 1]) && PREP.has(w[i - 2]));     // "different kinds of people working together"
+    // xatosiz qisqa bo'lak: artiklsiz ot ham, takror ham, uzuq joy ham yo'q. "two companies join and make one company", "money for a new business", "profit divided by sales"
+    const that = !cut && n > 4 && n < 9 && !dup && !jun && bare < 3 && /^(that|which|who)$/.test(w[1]) && /^(do|does|did|is|are|can|will|has|have)$/.test(w[2]);     // "progress that does not destroy nature"
+    const neat = that || !cut && !bare && !dup && !jun && !z.k && ((n < 9 && z.s > 0 && (NUM.has(w[0]) || /^(several|many|some|different)$/.test(w[0]) || isA(w[0])) && pl(w[1]) && verb(w[2]) > 0)
+      || (n < 9 && z.s > 0 && w.includes('like') && pl(w[0]) && verb(w[1]) > 0)     // "countries work like one big economy"
+      || (tie >= 0.2 && ((g >= 0.25 && w.some(x => /^(a|an|the|your|their|its)$/.test(x))) || w.some((x, i) => (PREP.has(x) && /\w\wing$/.test(w[i + 1] || '')) || (/\w\w(ed|en)$/.test(x) && w[i + 1] === 'by')))));
+    const no = !named && !act && !doing && !neat && (vnn || (n === 4 && jun && tie <= 0.25) || cut || (n < 4 ? n === 3 && !tie && (jun > 0 || w.filter((x, i) => noun(x) && (i || !/ing$/.test(x))).length > 1) && (jun > 0 || (!z.s && !(z.b && verb(w[0]) === 2))) : tie < 0.2 && !(z.s && n <= 6 && (NUM.has(w[0]) || whole)) && !(tie && /ing$/.test(w[0]))));
     const enu = !no && (/\b(such as|like|for example|including|and other)\b/.test(w.join(' ')) || (sums && seg.length > 2));     // misollar sanalgan ta'rif
-    const ok = enu || !no && (act || n < 4 || named || whole || (tie && !dup && !jun && !z.k && /ing$/.test(w[0])) || (n === 4 && tie >= 0.25 && !jun)
+    const ok = enu || !no && (act || ger || doing || neat || n < 4 || named || whole || (tie && !dup && !jun && !z.k && /ing$/.test(w[0])) || (n === 4 && tie >= 0.25 && !jun)
       || (!dup && !jun && !z.k && max <= 2 && g >= 0.2 && (f[3] <= 0.9 || g >= 0.4)) || (z.s > 0 && g >= 0.22 && !jun && !z.k) || (z.s > 0 && !dup && !z.k && n <= 7 && n / (z.s + z.b) <= 6));
     return { f, ok, no, enu: enu || (n === 3 && !no) };
   }

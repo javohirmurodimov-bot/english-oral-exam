@@ -371,7 +371,7 @@ const Engine = (() => {
     return B.last = { text, s, raw: new Map(), top: s.map((v, i) => i).sort((a, b) => s[b] - s[a]).slice(0, 4) };
   }
   /* Ma'nosi deyarli bir xil iboralar: biriga berilgan ta'rif ikkinchisiga "begona" hisoblanmaydi */
-  const KIN = ['Costs|Expenses|Operating expenditure', 'USP|Unique selling proposition', 'Debt|Outstanding debts|Outstanding balance|Liabilities|Financial liability', 'Propose|Suggestion', 'Repeat business|Returning customers', 'Revenue|Turnover', 'Company profits|Net income', 'Business loans|Obtain a loan'].map(x => x.split('|'));
+  const KIN = ['Costs|Expenses|Operating expenditure', 'USP|Unique selling proposition', 'Debt|Outstanding debts|Outstanding balance|Liabilities|Financial liability', 'Propose|Suggestion', 'Repeat business|Returning customers', 'Revenue|Turnover', 'Company profits|Net income', 'Business loans|Obtain a loan', 'Debt|Business loans'].map(x => x.split('|'));
   const kin = (a, b) => KIN.some(L => L.includes(a) && L.includes(b));
   /* "it is the opposite of…", "not the same as…" – taqqoslash uchun aytilgan ibora o'xshashlikka hisoblanmaydi */
   const ASIDE = /\b(?:(?:it|this|which) is )?(?:the )?opposite (?:of|is|to) (?:a |an |the )?\w+(?: \w+)?|\b(?:(?:it|this) is )?not (?:the )?same (?:as|thing as) (?:a |an |the )?\w+(?: \w+)?|\bunlike (?:a |an |the )?\w+(?: \w+)?|\b(?:it|this) is not (?:a|an|the) \w+/gi;

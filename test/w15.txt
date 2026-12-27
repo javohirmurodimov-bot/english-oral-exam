@@ -1,0 +1,185 @@
+0|countries remove limits so that companies can trade easily
+1|all firms that sell their products to foreign countries
+2|rules which stop foreign goods from entering the country
+3|one thing that makes your product special and different
+4|suppliers and factories from different countries that work with one company
+5|how tall wide or heavy an object is
+6|a country imports too much and exports too little
+7|an operation when somebody buys or sells something
+8|several countries make one common market
+9|to tell people your plan and ask what they think
+10|a man or woman who starts a business and takes risks
+11|skills that help you to run your own business
+12|a person who owns a small part of the company
+13|the part of the market that a company controls
+14|a company that is controlled by another company
+15|making your business larger by opening new shops
+16|a person or shop that sells products directly to people
+17|a plan that says how the company will grow in the next years
+18|a company that makes cars or phones for example
+19|the most important office where the directors sit
+20|the national currency becomes cheaper than before
+21|when prices rise and fall very often
+22|the price of one currency in another currency
+23|when you change dollars into soums
+24|the place where people trade dollars and euros
+25|a business that has branches in many countries
+26|when a currency costs more than before
+27|when the situation is the same and does not change quickly
+28|the possibility to lose your money
+29|to make something smaller
+30|buildings cars and money that belong to a company
+31|things you can sell quickly to get cash
+32|a bill that nobody has paid yet
+33|part of the profit that stays in the company
+34|money that a company has to pay to banks and suppliers
+35|profit from the main activity of the company
+36|products that a shop keeps in its warehouse
+37|money that a company gets from its customers
+38|a bank loan for buying a house
+39|the difference between sales and the cost of making products
+40|the bank checks if you are able to pay the loan back
+41|money that you took from a bank and have to give back
+42|when an insurance company pays if something bad happens
+43|the money that is left when all costs are paid
+44|looking for risks in your business and reducing them
+45|a company that collects information about how people pay their loans
+46|it shows if a person or company can pay back money
+47|when your costs are bigger than your income
+48|something you have to pay because the law says so
+49|a department that buys materials for the company
+50|a company that brings goods to your shop
+51|when a delivery is late or does not come
+52|a seller who buys large quantities and sells them to shops
+53|knowing how much stock you have and ordering more
+54|basic materials that a factory uses to make goods
+55|a network of shops and warehouses that brings goods to people
+56|hiring another company to do your accounting
+57|a building where a company keeps its goods
+58|gross profit divided by sales
+59|money that a company pays every month for rent and salaries
+60|money you need to make or do something
+61|profit after all costs and taxes
+62|money that citizens and companies pay to the state
+63|how much you earn compared to the money you invested
+64|money that you spend on food transport and rent
+65|an estimate of sales and costs for next year
+66|how much money a company gets from sales in one year
+67|documents that show your education and skills
+68|things like free meals and insurance that workers get
+69|skills that you can use in different jobs
+70|a job or duty that you have to do
+71|when you get a better job with more money and responsibility
+72|to write to a company because you want to work there
+73|the process of looking for new workers
+74|when you stop working because you are old
+75|the best applicants who are invited to an interview
+76|keeping your workers for many years
+77|money from investors for start ups
+78|to write your company in the government register
+79|going into a new country and selling your product there
+80|a person who owns and runs a business alone
+81|when you start a business you may lose your money
+82|when people talk and try to agree about something
+83|papers that you must complete for the government
+84|two companies join and make one company
+85|money that a bank gives to a company
+86|when a company buys another company
+87|the system of managers and workers from top to bottom
+88|rules about what to wear at work
+89|the ideas that are most important for the company
+90|the main manager who makes the big decisions in a company
+91|how interested workers are in their work
+92|a person who works together with you
+93|people of different ages and cultures work in one company
+94|a piece of work that your teacher gives you
+95|how people behave in an organisation
+96|a student who works in a company to get experience
+97|a contract that lets a person use the name of a famous company
+98|a company that sells the right to use its name
+99|people can recognise a brand by its logo
+100|a businessman who buys the right to use a known brand
+101|the right to sell in one city or area only
+102|to take money from a bank and pay it back later
+103|money that a franchisee pays to use the brand
+104|money that you pay every month for management
+105|copying a good business in another city
+106|to look for a building for your company
+107|a plan of the meeting with all the topics
+108|to spend time with friends and talk to new people
+109|things that people have to do after the meeting
+110|an idea that you give to somebody
+111|finding a solution when people argue
+112|the way you solve a problem
+113|things that happen at a meeting and are written down
+114|to interrupt somebody who is working
+115|when all people in the team decide together
+116|to be the leader and make decisions
+117|dividing the market into small groups of customers
+118|how many people know a brand
+119|how many things you can buy with your money
+120|people who may buy your product
+121|what customers think about your brand compared to others
+122|different advertisements for one product during a month
+123|people tell their friends about a good product
+124|a special thing about a product that others do not have
+125|a person who buys a product for himself and uses it
+126|a presentation that makes people agree with you
+127|things you notice when you watch people
+128|how interested people are in your presentation
+129|extra information at the end of a book
+130|information that shows something is true
+131|to do research or an interview
+132|the main idea of your presentation
+133|advertising letters that a company sends to many people
+134|using charts and pictures to show information
+135|checking how good or bad something is
+136|when a person feels a little angry because of noise
+137|the ability to do your job well
+138|you feel angry because you cannot get what you want
+139|when you are thankful because someone helped you
+140|when a small problem becomes a big problem
+141|the worker who did your job before you
+142|when you give reasons and somebody agrees with you
+143|the amount of work that you have to finish
+144|a meeting where the boss and worker discuss the results
+145|when a person speaks badly to other people
+146|how much damage people do to nature
+147|when we use old paper and plastic to make new things
+148|developing today without destroying nature for our children
+149|to increase the price of the shares
+150|buying products from companies that pay workers fairly
+151|to try very hard to get something
+152|how a project helps or hurts people in society
+153|organising and controlling the work of people
+154|harmful gases that cars and factories produce
+155|to keep a machine in good condition
+156|when a happy customer tells his friend about your company
+157|when the same people buy from you many times
+158|customers who bought before and buy again
+159|to send products by sea or by plane
+160|to listen to angry customers and solve their problems
+161|to give the money back to a customer
+162|to tell a company that you want to buy their product
+163|to phone a person because he called you before
+164|when a customer asks about the price of a product
+165|how well the staff help the customers
+166|organising the transport of goods by ship or truck
+167|calling a client many times to get your money
+168|how many goods you can keep in a warehouse
+169|the money that you still need to pay
+170|when customs officers check goods and allow them to enter the country
+171|when you did not pay the bill on time
+172|the date when your order comes
+173|a document that shows what you bought and how much to pay
+174|when goods go back from the customer to the factory
+175|to take money from your bank account
+176|a group of people who give their opinion about a new product
+177|to talk and work with other people or departments
+178|saying something bad to make a person angry
+179|a very strong feeling of anger that you cannot control
+180|something that water or heat cannot damage
+181|a material that breaks down naturally in the ground
+182|to throw old things away
+183|dirty water that comes out of factories into rivers
+184|the skin of potatoes and other vegetables
