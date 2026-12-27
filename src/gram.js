@@ -462,7 +462,7 @@ const Gram = (() => {
     const N = x => x !== undefined && (NC.has(x) || NP.has(x) || UNC.has(x) || x === 'people'), pl = x => NP.has(x) || x === 'people';
     const known = x => N(x) || V.has(x) || isA(x) || ADV.has(x) || PREP.has(x) || CONJ.has(x) || DET.has(x) || NUM.has(x) || BE.has(x) || AUX.has(x) || SUBJ.has(x) || LINK.has(x) || x === 'to' || MORE.has(x);
     const nounish = x => x !== undefined && (N(x) || !known(x)), helper = x => BE.has(x) || BEN.has(x) || isM(x) || AUX.has(x) || /^(has|have|had|dont|doesnt|cant|isnt|arent|wont)$/.test(x || '');
-    const follow = x => x === undefined || DET.has(x) || PREP.has(x) || isA(x) || ADV.has(x) || SUBJ.has(x) || OBJP.test(x) || x === 'to' || pl(x) || UNC.has(x) || /^(more|less|many|much|up|down|well|better|not)$/.test(x);
+    const follow = x => x === undefined || DET.has(x) || PREP.has(x) || isA(x) || ADV.has(x) || SUBJ.has(x) || OBJP.test(x) || x === 'to' || pl(x) || UNC.has(x) || /^(more|less|many|much|up|down|well|better|not|together)$/.test(x);
     let s = 0, b = 0, k = 0; const g = w.filter(x => LINK.has(x) || PREP.has(x) || CONJ.has(x) || DET.has(x) || SUBJ.has(x) || helper(x)).length;
     // boshida "companies should / we need to / you can": bir ega va undan keyin sanalgan fe'llar
     const lead = w.slice(1, 7).some((x, i) => (isM(x) && x !== 'would' || /^needs?$/.test(x)) && (/^(i|we|they|you|he|she|it)$/.test(w[i]) || agent(w[i])));
@@ -484,6 +484,23 @@ const Gram = (() => {
     }
     return { s, b, k, n, g, lead };
   }
-  return { check, verb, agent, shape };
+  /* Ibora ta'rifi: bog'langan ("a person who owns shares") yoki uzuq so'zlar qatori ("person company shares owner").
+     f – belgilar (vaznlari engine.js, FRAG), ok – aniq bog'langan yoki juda qisqa, ro'yxat deb hisoblanmaydi */
+  const GLUE = /^(and|or|not|to|minus|plus|again|using|used|paying|can|must|have|has|you|we|they|it)$/, HEAD = /^(it|this|a|an|the|to|when|these|they|if|how)$/, SMALL = /^(a|an|the|this|its|their|your|his|her|our|my|it|is|are|you|we|he|she|they|i|someone|something|when|to|if|these|how|all)$/;
+  const NEWN = /^(another|other|a|an|the|one|new|bigger|their|its|your)$/;
+  function frag(text, term) {
+    const W = t => t.toLowerCase().replace(/[\u2018\u2019\u02BB\u02BC\u0060\u00B4]/g, "'").split(/\s+/).map(x => x.replace(/^[^a-z0-9]+|[^a-z0-9%]+$/g, '')).filter(Boolean), w = W(text), tm = W(term), n = w.length, z = shape(text);
+    const N = x => NC.has(x) || NP.has(x) || UNC.has(x) || x === 'people', pl = x => NP.has(x) || x === 'people', seen = new Set(); let bare = 0, dup = 0, twin = 0, jun = 0, run = 0, max = 0;
+    w.forEach((y, i) => { const p = w[i - 1], q = w[i + 1];
+      if (N(y) || (V.has(y) && !BE.has(y))) { if (seen.has(y) && !NEWN.test(p || '') && w[i - 2] !== 'another') dup++; if (y === p) twin++; seen.add(y); }
+      if (NC.has(y) && !vb(y) && !pl(y) && !N(q)) { let j = i - 1; while (j >= 0 && (N(w[j]) || isA(w[j]))) j--; if (!DET.has(w[j]) && !NUM.has(w[j])) bare++; }                      // artiklsiz birlikdagi ot
+      if (p && (pl(p) && p !== 'sales' && (N(y) || isA(y)) && !vb(y) || UNC.has(p) && isA(y)) && !/^(and|or)$/.test(q || '') && !/^(what|which|how|many|whose)$/.test(w[i - 2] || '')) jun++;       // "goods other countries"
+      run = DET.has(y) || PREP.has(y) || CONJ.has(y) || BE.has(y) || GLUE.test(y) ? 0 : run + 1; max = Math.max(max, run); });
+    const g = (z.g + w.filter(x => /^(minus|plus|again|using|used)$/.test(x)).length) / n, f = [g, z.s ? 1 : 0, z.k, 5 * bare / n, 5 * dup / n, jun, HEAD.test(w[0]) ? 1 : 0, Math.min(n, 12) / 12, w.filter(y => SMALL.test(y)).length / n, /ing$/.test(w[0]) ? 1 : 0];
+    const ok = n < 4 || (n === 4 && g >= 0.25) || (tm.every((y, i) => w[i] === y) && /^(is|are|mean|means|was|shows|happens)$/.test(w[tm.length] || ''))
+      || (!dup && !jun && !z.k && max <= 2 && g >= 0.2 && (f[3] <= 0.9 || g >= 0.4)) || (z.s > 0 && g >= 0.22 && !twin && !jun && !z.k) || (z.s > 0 && !dup && !z.k && n <= 7 && n / (z.s + z.b) <= 6);
+    return { f, ok };
+  }
+  return { check, verb, agent, shape, frag };
 })();
 if (typeof module !== 'undefined') module.exports = Gram;

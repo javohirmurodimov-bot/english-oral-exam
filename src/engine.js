@@ -227,10 +227,12 @@ const Engine = (() => {
   }
   /* Kalit iboralar ketma-ket sanalgan, gap tuzilmagan. Savolda: ega-kesimli gap yo'q yoki uzuq bo'laklar ko'p ("set goals prepare budget ...");
      bitta ega va bir necha fe'l ("companies should cut costs, send invoices ...") – bu gap. Iborada qisqa ta'rif ham to'g'ri, shuning uchun
-     faqat bog'lovchisiz so'zlar qatori ushlanadi. Chegaralar test/ dagi javoblarda tanlangan */
-  function bare(text, few, isQ) {
+     uzuqlik bir necha belgi bo'yicha baholanadi (Gram.frag): yordamchi so'zlar ulushi, artiklsiz otlar, takror, bog'lanmagan joylar.
+     FRAG vaznlari 1124 ta to'g'ri ta'rif va 370 ta ro'yxatda logistik regressiya bilan topilgan. Chegaralar test/ dagi javoblarda tanlangan */
+  const FRAG = [-3.63, -0.83, 0.65, 1.17, 4.52, 1.49, -2.76, -2.29, -1.37, -0.62], FRAG0 = 4.16;
+  function bare(text, few, isQ, term) {
     const z = GR.shape(text), v = z.s + z.b; if (z.n < 4) return false;
-    if (!isQ) return z.s ? !z.g && z.n / v >= 6 : z.g / z.n < 0.12;
+    if (!isQ) { if (z.s ? !z.g && z.n / v >= 6 : z.g / z.n < 0.12) return true; const r = GR.frag(text, term); return !r.ok && r.f.reduce((a, x, i) => a + x * FRAG[i], FRAG0) > 1.2; }
     return !z.s || few + (2 * z.s - z.k) / z.n < 0.44 && !(z.lead && v >= 3 && v / z.n >= 0.15);
   }
   const gramMemo = new Map();
@@ -286,7 +288,7 @@ const Engine = (() => {
     ideas.forEach(x => { if (x.ok) { x.at = [...new Set(x.h.p.map(p => T[p].w))].sort((a, b) => a - b); x.cr = x.h.c; } delete x.hits; delete x.h; delete x.top; });
     // uch so'zli bo'laklar takrorlansa, uzunlik oshmaydi
     const tri = new Set(); for (let i = 0; i + 2 < n; i++) tri.add(T[i].r + ' ' + T[i + 1].r + ' ' + T[i + 2].r);
-    const nx = n < 3 ? n : Math.min(n, tri.size + 2), few = T.filter(t => FW.has(t.r)).length / n, list = (nx >= 5 ? few < (nx >= 8 ? 0.2 : 0.1) : !isQ && n > 2 && !few && !phrase && !/[’'`]s\b/.test(text)) && !clause(T) || !blank && bare(text, few, isQ);
+    const nx = n < 3 ? n : Math.min(n, tri.size + 2), few = T.filter(t => FW.has(t.r)).length / n, list = (nx >= 5 ? few < (nx >= 8 ? 0.2 : 0.1) : !isQ && n > 2 && !few && !phrase && !/[’'`]s\b/.test(text)) && !clause(T) || !blank && bare(text, few, isQ, item.q);
     const r = finish({ item, ideas, errs: raw === 2 ? [] : grammar(text).slice(), traps, warn: warn.map(w => w.m), bad, list, words, n, nx, isQ, text });
     if (!raw && !blank && n > 3 && ((r.other = another(item, text, r.score)) || (r.vague = r.score >= 60 && !(r.score >= 90 && feats(text).size < 2) && vague(item, text)))) finish(r);
     return r;
