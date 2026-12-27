@@ -13,4 +13,4 @@ Sayt: https://javohirmurodimov-bot.github.io/english-oral-exam/
 
 Ovozlar [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0) modeli bilan yozilgan.
 
-Oraliq, burchak va harakat qiymatlari [Astryx](https://github.com/meta/astryx) (Meta, MIT) dizayn tizimidan olingan. Shrift: [Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/) (Braille Institute, SIL OFL 1.1).
+Oraliq va burchak qiymatlari [Astryx](https://github.com/meta/astryx) (Meta, MIT) dizayn tizimidan olingan. Shrift: [Mona Sans](https://github.com/github/mona-sans) (GitHub, SIL OFL 1.1), kerakli harflargacha qisqartirilgan (`docs/f/`, litsenziyasi yonida).
