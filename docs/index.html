@@ -1212,11 +1212,24 @@ const Engine = (() => {
      bitta ega va bir necha fe'l ("companies should cut costs, send invoices ...") – bu gap. Iborada qisqa ta'rif ham to'g'ri, shuning uchun
      uzuqlik bir necha belgi bo'yicha baholanadi (Gram.frag): yordamchi so'zlar ulushi, artiklsiz otlar, takror, bog'lanmagan joylar.
      FRAG vaznlari 1124 ta to'g'ri ta'rif va 370 ta ro'yxatda logistik regressiya bilan topilgan. Chegaralar test/ dagi javoblarda tanlangan */
+  /* Saytdagi kalit iboralar so'zma-so'z o'qib berilganmi: javobning necha qismi shu iboralardan iborat (yordamchi so'zlar hisobga olinmaydi).
+     Iboralarni gap ichida ishlatgan to'g'ri javoblarda bu ulush 0.85 dan oshmadi, o'qib berilganda – 1 ga yaqin */
+  const THIN = /^(the|a|an|and|or|also|of|to|in|on|at|for|with|is|are|its|their|your|my)$/;
+  const thin = t => t.toLowerCase().replace(/[\u2018\u2019\u02BB\u02BC\u0060\u00B4]/g, "'").replace(/[.,!?;:]/g, ' ').split(/\s+/).filter(x => x && !THIN.test(x));
+  function recited(text, item) {
+    const w = thin(text).filter((x, i, L) => x !== L[i - 1]), on = new Uint8Array(w.length); let c = 0;
+    item.k.map(k => thin(label(k[0]))).filter(l => l.length).sort((a, b) => b.length - a.length).forEach(l => {
+      // 1 – aynan, 2 – uch va undan ortiq so'zli iborada bitta so'z noto'g'ri eshitilgan
+      for (let miss = 0; miss < (l.length > 2 ? 2 : 1); miss++) for (let p = 0; p + l.length <= w.length; p++) if (l.every((y, k) => !on[p + k]) && l.filter((y, k) => w[p + k] !== y).length <= miss) { on.fill(1, p, p + l.length); c++; return; } });
+    const v = on.reduce((a, b) => a + b, 0) / w.length;
+    return c > 2 && v >= 0.88;
+  }
   const ENUM = /^(what (types|information|skills|problems|difficulties|financial risks|challenges|factors|triggers|are (the )?(most common|essential|current|risks|stages))|which|if your income|can you think)/i;     // javobi sanab beriladigan savollar
   const FRAG = [-3.63, -0.83, 0.65, 1.17, 4.52, 1.49, -2.76, -2.29, -1.37, -0.62], FRAG0 = 4.16;
   // true – ro'yxat, 0 – aniq gap, false – aniqlanmadi
-  function bare(text, few, isQ, term) {
-    const z = GR.shape(text), v = z.s + z.b; if (isQ && z.open && ENUM.test(term)) return 0; if (z.n < (isQ ? 4 : 3)) return false;
+  function bare(text, few, isQ, item) {
+    const term = item.q;
+    const z = GR.shape(text), v = z.s + z.b; if (isQ && recited(text, item)) return true; if (isQ && z.open && ENUM.test(term)) return 0; if (z.n < (isQ ? 4 : 3)) return false;
     if (!isQ) { const r = GR.frag(text, term); if (r.enu) return 0; return r.no || !r.ok && r.f.reduce((a, x, i) => a + x * FRAG[i], FRAG0) > 1.2; }
     const seg = text.split(/[,;.]+/).filter(x => /[a-z]/i.test(x)); if (seg.length > 4 && z.n / seg.length <= 4 && !seg.some(x => { const y = GR.shape(x); return y.s && y.n > 4; })) return true;     // vergul bilan sanalgan qisqa bo'laklar; "I can spend less on clothes, taxis, travel" – gap
     return !z.s || few + (2 * z.s - z.k) / z.n < 0.44 && !(z.lead && v >= 3 && v / z.n >= 0.15);
@@ -1274,7 +1287,7 @@ const Engine = (() => {
     ideas.forEach(x => { if (x.ok) { x.at = [...new Set(x.h.p.map(p => T[p].w))].sort((a, b) => a - b); x.cr = x.h.c; } delete x.hits; delete x.h; delete x.top; });
     // uch so'zli bo'laklar takrorlansa, uzunlik oshmaydi
     const tri = new Set(); for (let i = 0; i + 2 < n; i++) tri.add(T[i].r + ' ' + T[i + 1].r + ' ' + T[i + 2].r);
-    const nx = n < 3 ? n : Math.min(n, tri.size + 2), few = T.filter(t => FW.has(t.r)).length / n, row = blank ? 0 : bare(text, few, isQ, item.q), list = row !== 0 && ((nx >= 5 ? few < (nx >= 8 ? 0.2 : 0.1) : !isQ && n > 2 && !few && !phrase && !/[’'`]s\b/.test(text)) && !clause(T) || row);
+    const nx = n < 3 ? n : Math.min(n, tri.size + 2), few = T.filter(t => FW.has(t.r)).length / n, row = blank ? 0 : bare(text, few, isQ, item), list = row !== 0 && ((nx >= 5 ? few < (nx >= 8 ? 0.2 : 0.1) : !isQ && n > 2 && !few && !phrase && !/[’'`]s\b/.test(text)) && !clause(T) || row);
     const r = finish({ item, ideas, errs: raw === 2 ? [] : grammar(text).slice(), traps, warn: warn.map(w => w.m), bad, list, words, n, nx, isQ, text });
     if (!raw && !blank && n > 3 && ((r.other = another(item, text, r.score)) || (r.vague = r.score >= 60 && !(r.score >= 90 && feats(text).size < 2) && vague(item, text)))) finish(r);
     return r;
