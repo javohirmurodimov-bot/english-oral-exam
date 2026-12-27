@@ -1,4 +1,4 @@
-/* Baholash sifatini o'lchash: node test/eval.js [dev|held|all] [-v] [-sN,NB,W,WB,CR,Q,QB,CQ,O,V,X,XF,CX,G]
+/* Baholash sifatini o'lchash: node test/eval.js [dev|held|all] [-v] [-sN,NB,W,WB,CR,Q,QB,CQ,O,L,V,X,XF,CX,G]
    dev  – sozlashda ko'rilgan yarmi, held – ikkinchi yarmi. 2026-12-27 dagi birinchi held o'lchovi ko'rmasdan qilingan, keyin undagi xatolar ham
           tuzatildi: endi halol natija uchun yangi javoblar yozish kerak. N – keyin yozilgan javoblar (q3, w3, w4), q5 va w5 – yordamchi so'zsiz qisqa javoblar, q6 va w6 – kalitlarga qaramay yozilgan oddiy talaba javoblari (birinchi o'lchov: 100% va 97.8%)
    -v   – yiqilgan misollarni ko'rsatadi, -s – faqat shu bo'limlar, RANGE=0-46 – faqat shu raqamlar */
@@ -20,7 +20,7 @@ const goodQ = () => rd('q.txt').flatMap(([id, a, b]) => cols(+id, a, b).map(t =>
 const S = {
   NB() { if (split === 'held') return; const L = [['q6_bad.txt', q], ['w6_bad.txt', w]].flatMap(([f, ev]) => rd(f).map(([id, t]) => { const r = ev(+id, t); return { id: +id, t, s: r.score, r }; })); out('Qo‘shimcha noto‘g‘ri javoblar', L, ge(L, 60)); show('NB', L, r => r.s >= 60);
     const base = new Map(rd('q6.txt').map(([id, t]) => [+id, t])), M = rd('q_not.txt').map(([id, t]) => { const r = q(+id, base.get(+id) + ' also ' + t); return { id: +id, t, s: r.warn.length + r.traps.length, r }; }); console.log(`"should not …" bilan aytilgan to'g'ri maslahatlarda behuda ogohlantirish: ${M.filter(r => r.s).length} / ${M.length}`); show('NOT', M, r => r.s); },
-  N() { const L = [['q3.txt', q], ['w3.txt', w], ['w4.txt', w], ['w5.txt', w], ['q5.txt', q], ['q6.txt', q], ['w6.txt', w]].flatMap(([f, ev]) => rd(f).map(([id, t]) => { const r = ev(+id, t); return { id: +id, t, s: r.score, r }; })); if (split !== 'held') { out('Qo‘shimcha to‘g‘ri javoblar', L, ge(L, 70), ge(L, 90)); show('N', L, r => r.s < 70); } },
+  N() { const L = [['q3.txt', q], ['w3.txt', w], ['w4.txt', w], ['w5.txt', w], ['q5.txt', q], ['q6.txt', q], ['w6.txt', w], ['q7.txt', q], ['w7.txt', w]].flatMap(([f, ev]) => rd(f).map(([id, t]) => { const r = ev(+id, t); return { id: +id, t, s: r.score, r }; })); if (split !== 'held') { out('Qo‘shimcha to‘g‘ri javoblar', L, ge(L, 70), ge(L, 90)); show('N', L, r => r.s < 70); } },
   W() { const L = goodW().map(x => { const r = w(x.id, x.t); return { ...x, s: r.score, r }; }); out('Ibora, to‘g‘ri javob', L, ge(L, 70), ge(L, 90)); show('W', L, r => r.s < 70); },
   WB() { const L = rd('w_bad.txt').flatMap(([id, a, b]) => cols(+id, a, b).map(t => { const r = w(+id, t); return { id: +id, t, s: r.score, r }; })); out('Ibora, noto‘g‘ri javob', L, ge(L, 60) + ' (adashib o‘tkazgan)', ge(L, 70)); show('WB', L, r => r.s >= 60); },
   CR() { const L = goodW().flatMap(a => DATA.W.filter(b => b.id !== a.id).map(b => ({ id: DATA.W[a.id].q + ' -> ' + b.q, s: w(b.id, a.t).score, t: a.t }))); out('Ibora, begona javob', L, ge(L, 60), ge(L, 70) + ` (${L.filter(r => r.s >= 70).length} ta)`); show('CR', L, r => r.s >= 70); },
@@ -38,6 +38,10 @@ const S = {
     console.log(`Quruq kalit so'zlar: savol ${avg(sq)}, ibora ${avg(sw)} | savolni takrorlash: ${avg(eq)}, ${ge(eq, 30)} | iborani takrorlash: ${avg(ew)}, ${ge(ew, 30)} | bitta gapni 4 marta: ${avg(rp)}`);
     show('EQ', eq, r => r.s >= 30); show('EW', ew, r => r.s >= 30); show('SQ', sq, r => r.s >= 60); show('SW', sw, r => r.s >= 60);
   },
+  L() { // gap tuzmasdan sanalgan kalit so'zlar: 55 dan oshmasligi kerak (q7_list, w7_list – kalitlarga qaramay yozilgan; LAB – saytdagi kalit iboralar)
+    if (split === 'held') return; const lab = (x, f) => { const t = x.k.filter((k, i) => x.f[i] !== '+').map(k => E.label(k[0])).join(', '); return { id: x.id, t, s: f(x.id, t).score }; };
+    [['Savol, ro‘yxat', 'q7_list.txt', q], ['Ibora, ro‘yxat', 'w7_list.txt', w]].forEach(([n, f, ev]) => { const L = rd(f).map(([id, t]) => { const r = ev(+id, t); return { id: +id, t, s: r.score, r }; }); out(n, L, ge(L, 60)); show('L', L, r => r.s >= 60); });
+    [['Savol, saytdagi kalit iboralar', DATA.Q, q], ['Ibora, saytdagi kalit iboralar', DATA.W, w]].forEach(([n, D, ev]) => { const L = D.map(x => lab(x, ev)); out(n, L, ge(L, 60)); show('LAB', L, r => r.s >= 60); }); },
   V() { // hamma savolga yaraydigan umumiy gaplar
     const T = rd('vague.txt').map(l => l[0]), f = (B, g) => T.flatMap(t => B.map(x => ({ id: x.q, t: t.slice(0, 40), s: g(x.id, t).score }))), A = f(DATA.Q, q), B = f(DATA.W, w); out('Umumiy gaplar, savolga', A, ge(A, 60), ge(A, 70)); out('Umumiy gaplar, iboraga', B, ge(B, 60), ge(B, 70)); show('V', A, r => r.s >= 70); show('VW', B, r => r.s >= 60); },
   X() { const L = xs(); out('Tarjima, to‘g‘ri gap', L, 'to‘liq deb topgani: ' + pc(L, r => r.st === 'ok'), 'rad etgani: ' + pc(L, r => r.st === 'no'), 'behuda “teskari” degani: ' + L.filter(r => r.fl).length); show('X', L, r => r.st !== 'ok'); },

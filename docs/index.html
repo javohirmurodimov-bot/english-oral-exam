@@ -916,7 +916,40 @@ const Gram = (() => {
   const MORE = S('join merge combine unite split fire cut set run hold reject gain launch register manufacture assemble deliver assess evaluate estimate handle guide fix swap merge replace grow stay try let put win bring look');
   const verb = x => { const o = V.get(x); if (MORE.has(x)) return 2; if (!o) return /^(?:join|merg|combin|unit|fir|reject|gain|launch|register|manufactur|assembl|assess|evaluat|estimat|handl|guid|fix|swap)(?:s|es|ed|ing)$/.test(x) ? 2 : 0; const n = NC.has(x) || NP.has(x) || UNC.has(x); if (n && /ing$/.test(x)) return 1; return Object.values(o).some(pure) ? 2 : n || o.b ? 1 : 2; };
   const agent = x => HUM.has(x) || HUM.has(NP.get(x)) || /^(people|company|companies|firm|firms|business|businesses|organi[sz]ations?|shops?|stores?|banks?|governments?|country|countries|staff|team|teams|someone|somebody|one)$/.test(x);
-  return { check, verb, agent };
+  const OBJP = /^(them|him|her|us|me|it)$/;
+  /* Matnda nechta gap bor (tinish belgisiz ham): s – ega + kesim, b – egasiz fe'l ("reduce costs"), k – bog'lanmagan joylar ("goods other countries"),
+     g – bog'lovchi va yordamchi so'zlar soni, lead – boshida "companies should ..." bormi.
+     Kalit so'zlar ro'yxatini gaplardan ajratish uchun (engine.js) */
+  const SUBJ = S('i you we they he she it this that these those there who which what everyone everybody someone somebody nobody others people one'), CONT = /^(i|you|we|they|he|she|it|that|there|who|what|here)'(s|re|m|ll|ve|d)$/;
+  const LINK = S('and or but because so if when while as than then also not very more most less too for example first second finally just only');
+  function shape(text) {
+    const w = text.toLowerCase().replace(/[\u2018\u2019\u02BB\u02BC\u0060\u00B4]/g, "'").split(/\s+/).map(t => t.replace(/^[^a-z0-9]+|[^a-z0-9%]+$/g, '')).filter(Boolean), n = w.length;
+    const N = x => x !== undefined && (NC.has(x) || NP.has(x) || UNC.has(x) || x === 'people'), pl = x => NP.has(x) || x === 'people';
+    const known = x => N(x) || V.has(x) || isA(x) || ADV.has(x) || PREP.has(x) || CONJ.has(x) || DET.has(x) || NUM.has(x) || BE.has(x) || AUX.has(x) || SUBJ.has(x) || LINK.has(x) || x === 'to' || MORE.has(x);
+    const nounish = x => x !== undefined && (N(x) || !known(x)), helper = x => BE.has(x) || BEN.has(x) || isM(x) || AUX.has(x) || /^(has|have|had|dont|doesnt|cant|isnt|arent|wont)$/.test(x || '');
+    const follow = x => x === undefined || DET.has(x) || PREP.has(x) || isA(x) || ADV.has(x) || SUBJ.has(x) || OBJP.test(x) || x === 'to' || pl(x) || UNC.has(x) || /^(more|less|many|much|up|down|well|better|not)$/.test(x);
+    let s = 0, b = 0, k = 0; const g = w.filter(x => LINK.has(x) || PREP.has(x) || CONJ.has(x) || DET.has(x) || SUBJ.has(x) || helper(x)).length;
+    // boshida "companies should / we need to / you can": bir ega va undan keyin sanalgan fe'llar
+    const lead = w.slice(1, 7).some((x, i) => (isM(x) && x !== 'would' || /^needs?$/.test(x)) && (/^(i|we|they|you|he|she|it)$/.test(w[i]) || agent(w[i])));
+    for (let i = 0; i < n; i++) {
+      const x = w[i]; let j = i - 1; while (j >= 0 && (ADV.has(w[j]) || w[j] === 'not')) j--; const p = w[j], q = w[i + 1];
+      if (CONT.test(x)) { s++; continue; }
+      if (helper(x)) { if (p !== undefined && !helper(p) && p !== 'to' && (SUBJ.has(p) || nounish(p) || vg(p) || p === 'life')) s++; continue; }
+      const base = vb(x) || MORE.has(x), third = vs(x), past = vd(x); if (!base && !third && !past) { if (/^(i|we|they|you|he|she)$/.test(p) && !known(x)) s++; else if (i && isA(x) && !N(x) && N(p) && j === i - 1 && (nounish(q) || isA(q))) k++; continue; }
+      if (SUBJ.has(p)) { if (!(N(x) && /^(this|that|these|those|what|which|one)$/.test(p) && !follow(q))) s++; continue; }
+      if (p === 'to' || helper(p) || DET.has(p)) continue;
+      if (third && p && vg(p) && (!N(x) || follow(q))) { s++; continue; }     // "planning helps ..."
+      if (nounish(p) && !(N(x) && !follow(q))) {
+        let h = j; while (h > 0 && (nounish(w[h - 1]) && !V.has(w[h - 1]) || N(w[h - 1]) || isA(w[h - 1]) || DET.has(w[h - 1]))) h--;
+        const o = w[h - 1], obj = o !== undefined && (V.has(o) || MORE.has(o)) && !helper(o);
+        if (third && !(obj && CAUS.has(o))) { s++; continue; }
+        if (base && !obj && !PREP.has(o) && (pl(p) || agent(p))) { s++; continue; }
+      }
+      if (base && !(N(x) && !follow(q)) && !PREP.has(p) && !isA(p)) b++;
+    }
+    return { s, b, k, n, g, lead };
+  }
+  return { check, verb, agent, shape };
 })();
 
 /* Baholash mexanizmi: brauzerda ham, node testida ham ishlaydi */
@@ -1146,6 +1179,14 @@ const Engine = (() => {
     });
     return v >= Math.max(1, n / 8) && max <= 6;
   }
+  /* Kalit iboralar ketma-ket sanalgan, gap tuzilmagan. Savolda: ega-kesimli gap yo'q yoki uzuq bo'laklar ko'p ("set goals prepare budget ...");
+     bitta ega va bir necha fe'l ("companies should cut costs, send invoices ...") – bu gap. Iborada qisqa ta'rif ham to'g'ri, shuning uchun
+     faqat bog'lovchisiz so'zlar qatori ushlanadi. Chegaralar test/ dagi javoblarda tanlangan */
+  function bare(text, few, isQ) {
+    const z = GR.shape(text), v = z.s + z.b; if (z.n < 4) return false;
+    if (!isQ) return z.s ? !z.g && z.n / v >= 6 : z.g / z.n < 0.12;
+    return !z.s || few + (2 * z.s - z.k) / z.n < 0.44 && !(z.lead && v >= 3 && v / z.n >= 0.15);
+  }
   const gramMemo = new Map();
   function grammar(text) {
     if (gramMemo.has(text)) return gramMemo.get(text);
@@ -1199,7 +1240,7 @@ const Engine = (() => {
     ideas.forEach(x => { if (x.ok) { x.at = [...new Set(x.h.p.map(p => T[p].w))].sort((a, b) => a - b); x.cr = x.h.c; } delete x.hits; delete x.h; delete x.top; });
     // uch so'zli bo'laklar takrorlansa, uzunlik oshmaydi
     const tri = new Set(); for (let i = 0; i + 2 < n; i++) tri.add(T[i].r + ' ' + T[i + 1].r + ' ' + T[i + 2].r);
-    const nx = n < 3 ? n : Math.min(n, tri.size + 2), few = T.filter(t => FW.has(t.r)).length / n, list = (nx >= 5 ? few < (nx >= 8 ? 0.2 : 0.1) : !isQ && n > 2 && !few && !phrase && !/[’'`]s\b/.test(text)) && !clause(T);
+    const nx = n < 3 ? n : Math.min(n, tri.size + 2), few = T.filter(t => FW.has(t.r)).length / n, list = (nx >= 5 ? few < (nx >= 8 ? 0.2 : 0.1) : !isQ && n > 2 && !few && !phrase && !/[’'`]s\b/.test(text)) && !clause(T) || !blank && bare(text, few, isQ);
     const r = finish({ item, ideas, errs: raw === 2 ? [] : grammar(text).slice(), traps, warn: warn.map(w => w.m), bad, list, words, n, nx, isQ, text });
     if (!raw && !blank && n > 3 && ((r.other = another(item, text, r.score)) || (r.vague = r.score >= 60 && !(r.score >= 90 && feats(text).size < 2) && vague(item, text)))) finish(r);
     return r;
@@ -1812,6 +1853,9 @@ function amend(e, said = [], ne = []) { e.said = said; e.ne = ne;
   if (e.uz) { said.forEach(v => { const [a, b] = v.split('.'); e.sents[a].ideas[b].ok = true; }); return Engine.finishUz(e), e; }
   said.forEach(v => Object.assign(e.ideas[v], { ok: true, cr: 1, said: 1 })); e.errs = e.errs.filter(z => !ne.includes(z.at[0])); return Engine.finish(e), e; }
 function hydrate(e, c, x, SS) { if (!e || e.self || e.ideas || e.sents) return e; const f = amend(c.t === 'x' ? Engine.evalUz(SS, e.text || '') : Engine.evalEn(asItem(c.t, x), e.text || ''), e.said, e.ne); f.skip = e.skip; if (f.score !== e.score) { f.score = e.score; f.parts = null; f.cap = 0; } return f; }
+/* Kalit so'zlar gap tuzmasdan sanalganda: nima yetishmagani va bitta namuna gap */
+function listNote(e, x, t) { const i = e.ideas.findIndex(z => z.ok && (t === 'w' || x.a[x.e[e.ideas.indexOf(z)]])), s = t === 'w' ? x.d : x.a[i < 0 ? 0 : x.e[i]];
+  return `${e.hits ? 'Fikrlar to‘g‘ri, lekin gap tuzilmagan' : 'Alohida so‘zlar sanaldi'}. To‘liq gap bilan ayting, masalan: “<span lang="en">${esc(s)}</span>”`; }
 function resultHtml(e, c, x, SS, ro) { e = hydrate(e, c, x, SS); const g = Engine.grade(e.score), t = c.t; SAY.ans = t === 'q' ? x.a : t === 'w' ? [x.d, x.x] : SS.map(s => s.e);
   const fix = z => { RUN.res[RUN.i] = z; const k = uid(c.t, c.id); if (c.s == null && mem.stat[k]) { mem.stat[k].last = z.score; mem.stat[k].best = Math.max(mem.stat[k].best, z.score); } keep(); save(); render(1); };
   act.said = v => fix(amend(e, [...(e.said || []), v], e.ne)); act.noerr = v => fix(amend(e, e.said, [...(e.ne || []), +v]));
@@ -1819,7 +1863,7 @@ function resultHtml(e, c, x, SS, ro) { e = hydrate(e, c, x, SS); const g = Engin
   tone('c' + g.g); const scoreCard = `<header class="band"><div class="ring">${num(e.score, 'r' + RUN.i + t + c.id + (ro ? 'o' : ''), 0)}</div><div class="res" style="display:block"><h1>${e.skip ? 'Javob berilmadi' : `Baho ${g.g}, ${g.t}`}</h1><p class="mut">${e.self ? 'O‘zingiz belgilagan natija' : t === 'x' ? `${e.sents.filter(s => s.state === 'ok').length} / ${e.sents.length} gap mazmuni to‘liq` : e.skip ? 'Namunani o‘qib, qayta urinib ko‘ring' : `${e.hits ? `${e.hits} ta to‘g‘ri fikr aytildi` : 'To‘g‘ri fikr topilmadi'}${e.more ? `. A’lo baho uchun ${e.hits ? 'yana ' : ''}${e.more} ta kerak` : ''}`}</p></div></header>`;
   const q = `<section><h2 lang="en">${esc(x.q)}</h2><p class="mut" style="margin-top:8px">${esc(x.u)}</p></section>`;
   const heard = e.text || e.audio ? `<section class="card"><h2>Siz aytdingiz</h2>${e.text ? `<p class="heard" ${t === 'x' ? '' : 'lang="en"'}>${hl(e)}</p>` : ''}${e.audio ? `<audio controls style="margin-top:12px" src="${e.audio}"></audio>` : ''}</section>` : '';
-  const en = !e.self && t !== 'x' && !e.skip, why = !en ? [] : [...e.traps.map(esc), ...(e.warn || []).map(esc), e.other && `Javobingiz boshqa ${t === 'q' ? 'savolga' : 'iboraga'} mos: “<span lang="en">${esc(e.other.q)}</span>”.`, !e.traps.length && !e.other && e.miss.length && `Eng asosiy fikr aytilmadi: “<span lang="en">${esc(e.miss[0].label)}</span>”.`, e.list && 'Alohida so‘zlar sanaldi. Ularni to‘liq gap qilib ayting.', e.vague && `Javob juda umumiy. Aynan shu ${t === 'q' ? 'savolga' : 'iboraga'} xos fikrlarni ayting.`].filter(Boolean);
+  const en = !e.self && t !== 'x' && !e.skip, why = !en ? [] : [...e.traps.map(esc), ...(e.warn || []).map(esc), e.other && `Javobingiz boshqa ${t === 'q' ? 'savolga' : 'iboraga'} mos: “<span lang="en">${esc(e.other.q)}</span>”.`, !e.traps.length && !e.other && e.miss.length && `Eng asosiy fikr aytilmadi: “<span lang="en">${esc(e.miss[0].label)}</span>”.`, e.list && listNote(e, x, t), e.vague && `Javob juda umumiy. Aynan shu ${t === 'q' ? 'savolga' : 'iboraga'} xos fikrlarni ayting.`].filter(Boolean);
   const trap = why.length ? `<div class="note bad">${why.join('<br>')}${e.cap ? `<br>Shuning uchun ball ${e.cap} dan oshmadi.` : ''}</div>` : '';
   const tri = en && e.parts ? `<section class="tri" aria-label="Ball nimadan yig‘ildi">${['Mazmun', 'To‘liqlik', 'Grammatika'].map((n, i) => `<div><span class="n">${e.parts[i][0]}<small> / ${e.parts[i][1]}</small></span><span class="mut sm">${n}</span></div>`).join('')}</section>` : '';
   let body = '';
@@ -1870,7 +1914,7 @@ V.help = () => { const d = (t, b) => `<details><summary>${t}${I('down')}</summar
   ${d('Qulay imkoniyatlar', '<p>Ro‘yxatda qatorni o‘ngga suring: yodladim. Chapga suring: darrov mashq.</p><p>Qatorni bosib turing yoki qidiruv yonidagi belgini bosing: bir nechtasini tanlab, birga mashq qilasiz.</p><p>Adashsangiz, pastdagi “Qaytarish”ni bosing.</p><p>Nazorat bo‘limida savol, ibora va matn tartibini chapdagi belgidan ushlab suring.</p>')}
   ${d('Mikrofon ishlamayapti', '<p>Android’da Chrome, iPhone’da Safari’dan oching. Telegram ichidagi oynada mikrofon ishlamasligi mumkin.</p><p>Brauzer ruxsat so‘raganda “Ruxsat berish”ni bosing. Avval rad etgan bo‘lsangiz, manzil satri yonidagi sayt sozlamalaridan mikrofonni yoqing.</p><p>“Avtomatik” usulda gapingiz matnga aylantirilib tekshiriladi. “Ovoz yozish”da ovozingiz yoziladi, uni qayta eshitib, o‘zingiz belgilaysiz. Ikkalasi ham ishlamasa, “Yozib kiritish”ni tanlang.</p>')}
   ${d('Ovoz chiqmayapti', '<p>Telefon ovozini balandlating va iPhone’da ovozsiz rejimni o‘chiring. Sozlamalarda boshqa inglizcha ovozni tanlab ko‘ring.</p>')}
-  ${d('Ball qanday qo‘yiladi?', '<p>Savolda: 65 ball fikrlar, 20 ball javob hajmi (35 so‘zdan), 15 ball grammatika uchun. 4–5 ta aniq fikr yetarli, namunada yo‘q to‘g‘ri fikrlar ham hisoblanadi.</p><p>Iborada: 80 ball ma’no, 10 ball to‘liqlik, 10 ball grammatika. Eng asosiy fikr aytilmasa, ball 55 dan oshmaydi.</p><p>Matnda: har bir gapning asosiy fikrlari yetkazilgani tekshiriladi.</p><p>Sinonimlar va o‘z so‘zingiz bilan aytilgan gaplar hisoblanadi. Savolni takrorlash ball bermaydi, boshqa savolga berilgan javob esa odatda past ball oladi. To‘liq gap bilan gapiring: quruq so‘zlar ro‘yxatini sayt har doim ham sezmaydi.</p><p>90 dan 5, 70 dan 4, 60 dan 3. Bu taxminiy baho: sayt so‘z, ibora va grammatik qoidalarni solishtiradi, talaffuzni baholamaydi va ba’zan yanglishadi. Imtihonda bahoni o‘qituvchi qo‘yadi.</p>')}
+  ${d('Ball qanday qo‘yiladi?', '<p>Savolda: 65 ball fikrlar, 20 ball javob hajmi (35 so‘zdan), 15 ball grammatika uchun. 4–5 ta aniq fikr yetarli, namunada yo‘q to‘g‘ri fikrlar ham hisoblanadi.</p><p>Iborada: 80 ball ma’no, 10 ball to‘liqlik, 10 ball grammatika. Eng asosiy fikr aytilmasa, ball 55 dan oshmaydi.</p><p>Matnda: har bir gapning asosiy fikrlari yetkazilgani tekshiriladi.</p><p>Sinonimlar va o‘z so‘zingiz bilan aytilgan gaplar hisoblanadi. Savolni takrorlash ball bermaydi, boshqa savolga berilgan javob esa odatda past ball oladi. To‘liq gap bilan gapiring: kalit so‘zlar gap tuzilmasdan sanalsa, ball 55 dan oshmaydi.</p><p>90 dan 5, 70 dan 4, 60 dan 3. Bu taxminiy baho: sayt so‘z, ibora va grammatik qoidalarni solishtiradi, talaffuzni baholamaydi va ba’zan yanglishadi. Imtihonda bahoni o‘qituvchi qo‘yadi.</p>')}
   ${d('Ma’lumotlarim qayerda saqlanadi?', '<p>Natijalar faqat shu brauzerning o‘zida saqlanadi, saytning serveri yo‘q. Avtomatik tanishda ovozingizni brauzer ishlab chiqaruvchisi (Google yoki Apple) xizmati matnga aylantiradi.</p>')}
   ${d('Javoblar qayerdan olingan?', '<p>Business Vocabulary in Use (Cambridge), The Business (Macmillan) va New English for Business and Economics darsliklari hamda umumiy biznes bilimlari asosida tuzilgan. Har bir javob tagida manbasi yozilgan. Fikr so‘raladigan savollarda bu namuna, o‘z fikringizni aytishingiz mumkin.</p>')}</div>`; };
 

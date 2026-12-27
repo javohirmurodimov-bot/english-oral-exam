@@ -1,0 +1,30 @@
+2|quotas tariffs foreign goods government limit
+3|special feature product different competitors
+6|import more export less country money
+7|buy sell money business
+12|person shares company owner profit
+13|percentage sales company market
+16|shop goods customers sell small
+18|company factory products machines
+19|main office company city
+22|currency price another currency
+30|money buildings equipment company value
+36|goods stock warehouse materials
+38|loan house bank long time
+39|sales minus cost goods
+41|money owe bank pay back
+50|company goods provide other companies
+54|materials basic wood metal cotton production
+57|building goods storage big
+62|money government people pay
+74|old age stop work pension
+84|two companies one bigger company
+90|top manager company boss
+96|student work experience company short time
+107|list topics meeting
+120|group customers product sell
+123|friends product tell recommendation
+147|old materials new products again
+161|money back customer product
+173|document goods price pay
+171|late payment not paid

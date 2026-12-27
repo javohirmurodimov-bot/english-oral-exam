@@ -451,6 +451,39 @@ const Gram = (() => {
   const MORE = S('join merge combine unite split fire cut set run hold reject gain launch register manufacture assemble deliver assess evaluate estimate handle guide fix swap merge replace grow stay try let put win bring look');
   const verb = x => { const o = V.get(x); if (MORE.has(x)) return 2; if (!o) return /^(?:join|merg|combin|unit|fir|reject|gain|launch|register|manufactur|assembl|assess|evaluat|estimat|handl|guid|fix|swap)(?:s|es|ed|ing)$/.test(x) ? 2 : 0; const n = NC.has(x) || NP.has(x) || UNC.has(x); if (n && /ing$/.test(x)) return 1; return Object.values(o).some(pure) ? 2 : n || o.b ? 1 : 2; };
   const agent = x => HUM.has(x) || HUM.has(NP.get(x)) || /^(people|company|companies|firm|firms|business|businesses|organi[sz]ations?|shops?|stores?|banks?|governments?|country|countries|staff|team|teams|someone|somebody|one)$/.test(x);
-  return { check, verb, agent };
+  const OBJP = /^(them|him|her|us|me|it)$/;
+  /* Matnda nechta gap bor (tinish belgisiz ham): s – ega + kesim, b – egasiz fe'l ("reduce costs"), k – bog'lanmagan joylar ("goods other countries"),
+     g – bog'lovchi va yordamchi so'zlar soni, lead – boshida "companies should ..." bormi.
+     Kalit so'zlar ro'yxatini gaplardan ajratish uchun (engine.js) */
+  const SUBJ = S('i you we they he she it this that these those there who which what everyone everybody someone somebody nobody others people one'), CONT = /^(i|you|we|they|he|she|it|that|there|who|what|here)'(s|re|m|ll|ve|d)$/;
+  const LINK = S('and or but because so if when while as than then also not very more most less too for example first second finally just only');
+  function shape(text) {
+    const w = text.toLowerCase().replace(/[\u2018\u2019\u02BB\u02BC\u0060\u00B4]/g, "'").split(/\s+/).map(t => t.replace(/^[^a-z0-9]+|[^a-z0-9%]+$/g, '')).filter(Boolean), n = w.length;
+    const N = x => x !== undefined && (NC.has(x) || NP.has(x) || UNC.has(x) || x === 'people'), pl = x => NP.has(x) || x === 'people';
+    const known = x => N(x) || V.has(x) || isA(x) || ADV.has(x) || PREP.has(x) || CONJ.has(x) || DET.has(x) || NUM.has(x) || BE.has(x) || AUX.has(x) || SUBJ.has(x) || LINK.has(x) || x === 'to' || MORE.has(x);
+    const nounish = x => x !== undefined && (N(x) || !known(x)), helper = x => BE.has(x) || BEN.has(x) || isM(x) || AUX.has(x) || /^(has|have|had|dont|doesnt|cant|isnt|arent|wont)$/.test(x || '');
+    const follow = x => x === undefined || DET.has(x) || PREP.has(x) || isA(x) || ADV.has(x) || SUBJ.has(x) || OBJP.test(x) || x === 'to' || pl(x) || UNC.has(x) || /^(more|less|many|much|up|down|well|better|not)$/.test(x);
+    let s = 0, b = 0, k = 0; const g = w.filter(x => LINK.has(x) || PREP.has(x) || CONJ.has(x) || DET.has(x) || SUBJ.has(x) || helper(x)).length;
+    // boshida "companies should / we need to / you can": bir ega va undan keyin sanalgan fe'llar
+    const lead = w.slice(1, 7).some((x, i) => (isM(x) && x !== 'would' || /^needs?$/.test(x)) && (/^(i|we|they|you|he|she|it)$/.test(w[i]) || agent(w[i])));
+    for (let i = 0; i < n; i++) {
+      const x = w[i]; let j = i - 1; while (j >= 0 && (ADV.has(w[j]) || w[j] === 'not')) j--; const p = w[j], q = w[i + 1];
+      if (CONT.test(x)) { s++; continue; }
+      if (helper(x)) { if (p !== undefined && !helper(p) && p !== 'to' && (SUBJ.has(p) || nounish(p) || vg(p) || p === 'life')) s++; continue; }
+      const base = vb(x) || MORE.has(x), third = vs(x), past = vd(x); if (!base && !third && !past) { if (/^(i|we|they|you|he|she)$/.test(p) && !known(x)) s++; else if (i && isA(x) && !N(x) && N(p) && j === i - 1 && (nounish(q) || isA(q))) k++; continue; }
+      if (SUBJ.has(p)) { if (!(N(x) && /^(this|that|these|those|what|which|one)$/.test(p) && !follow(q))) s++; continue; }
+      if (p === 'to' || helper(p) || DET.has(p)) continue;
+      if (third && p && vg(p) && (!N(x) || follow(q))) { s++; continue; }     // "planning helps ..."
+      if (nounish(p) && !(N(x) && !follow(q))) {
+        let h = j; while (h > 0 && (nounish(w[h - 1]) && !V.has(w[h - 1]) || N(w[h - 1]) || isA(w[h - 1]) || DET.has(w[h - 1]))) h--;
+        const o = w[h - 1], obj = o !== undefined && (V.has(o) || MORE.has(o)) && !helper(o);
+        if (third && !(obj && CAUS.has(o))) { s++; continue; }
+        if (base && !obj && !PREP.has(o) && (pl(p) || agent(p))) { s++; continue; }
+      }
+      if (base && !(N(x) && !follow(q)) && !PREP.has(p) && !isA(p)) b++;
+    }
+    return { s, b, k, n, g, lead };
+  }
+  return { check, verb, agent, shape };
 })();
 if (typeof module !== 'undefined') module.exports = Gram;
