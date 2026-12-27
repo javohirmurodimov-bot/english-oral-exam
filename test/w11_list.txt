@@ -1,0 +1,25 @@
+159|send products buyer
+161|return money customer
+139|thank you help someone good
+39|sales minus price products
+61|profit minus costs taxes
+37|money sales goods
+66|value goods sales
+60|cost products company
+62|pay money government
+9|offer idea people
+78|register company government
+102|borrow money bank
+114|stop people work
+155|keep machines condition
+182|throw rubbish bin
+162|order goods company
+175|take money bank
+106|find place office
+108|talk people friendly
+131|organise meeting survey
+36|amount goods warehouse
+143|number tasks worker
+120|group customers company
+107|list topics meeting
+13|percentage sales market

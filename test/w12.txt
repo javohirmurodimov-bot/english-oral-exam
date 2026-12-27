@@ -1,0 +1,34 @@
+7|buying and selling
+12|owner of shares in a company
+18|company that makes things
+19|the main office
+27|not changing much
+29|go down
+30|things a company owns
+36|goods in stock
+38|loan for a house
+41|money you owe
+50|company that supplies goods
+57|place for storing goods
+62|money for the government
+74|to stop working at old age
+84|joining two companies together
+86|buying another company
+90|the top manager
+96|student who gets work experience
+110|giving an idea
+114|interrupt someone
+136|being a bit angry
+151|try really hard
+155|keep it in good condition
+159|deliver goods to buyers
+161|pay the customer back
+161|give the money back
+164|asking for information
+173|bill for goods or services
+175|take cash out of the bank
+179|extremely strong anger
+182|put it in the bin
+147|use old things again
+147|turn waste into new products
+167|call many times about a payment

@@ -1,0 +1,40 @@
+159|send goods to customers
+159|to send products to the buyer
+161|give money back
+161|return the money to the customer
+139|saying thank you to someone
+139|being thankful for help
+39|sales minus the cost of goods
+39|sales minus production costs
+61|profit after all costs and taxes
+37|money from selling goods
+66|the value of all sales
+60|money spent on production
+62|money paid to the government
+29|become smaller
+29|to get smaller or lower
+9|offer an idea
+78|register a company officially
+102|borrow money from a bank
+114|to stop someone from working
+155|keep something in good condition
+155|to keep machines working well
+182|throw rubbish away
+147|use waste materials again
+140|to become more serious
+151|to work very hard for a goal
+162|to order goods from a company
+175|take money from the bank
+106|find a place for your office
+108|talk with people in a friendly way
+131|to organise a meeting or a survey
+163|to call you back later
+36|goods in the warehouse
+54|materials for making products
+80|one person runs the business
+84|two companies become one
+119|how much people can buy
+13|part of the market that one company has
+143|the number of tasks a worker has
+120|the group of customers a company wants
+107|the list of topics for a meeting

@@ -490,7 +490,8 @@ const Gram = (() => {
   }
   /* Ibora ta'rifi: bog'langan ("a person who owns shares") yoki uzuq so'zlar qatori ("person company shares owner").
      f – belgilar (vaznlari engine.js, FRAG), ok – aniq bog'langan yoki juda qisqa, no – aniq uzuq so'zlar qatori */
-  const GLUE = /^(and|or|not|to|minus|plus|again|using|used|paying|can|must|have|has|you|we|they|it)$/, HEAD = /^(it|this|a|an|the|to|when|these|they|if|how)$/, SMALL = /^(a|an|the|this|its|their|your|his|her|our|my|it|is|are|you|we|he|she|they|i|someone|something|when|to|if|these|how|all)$/;
+  const GLUE = /^(out|off|up|down|many|much|several|some|any|and|or|not|to|minus|plus|again|using|used|paying|can|must|have|has|you|we|they|it)$/, HEAD = /^(it|this|a|an|the|to|when|these|they|if|how)$/, SMALL = /^(a|an|the|this|its|their|your|his|her|our|my|it|is|are|you|we|he|she|they|i|someone|something|when|to|if|these|how|all)$/;
+  const REL = /^(amount|cost|price|value|number|percentage|part|list|group|lack|kind|type)$/;     // "of" talab qiladigan otlar: "cost goods", "list topics"
   const NEWN = /^(another|other|a|an|the|one|new|bigger|their|its|your)$/;
   function frag(text, term) {
     const W = t => t.toLowerCase().replace(/[\u2018\u2019\u02BB\u02BC\u0060\u00B4]/g, "'").split(/\s+/).map(x => x.replace(/^[^a-z0-9]+|[^a-z0-9%]+$/g, '')).filter(Boolean), w = once(W(text)), tm = W(term), n = w.length, z = shape(w.join(' '));
@@ -498,20 +499,24 @@ const Gram = (() => {
     w.forEach((y, i) => { const p = w[i - 1], q = w[i + 1];
       if (N(y) || (V.has(y) && !BE.has(y))) { if (seen.has(y) && !NEWN.test(p || '') && w[i - 2] !== 'another') dup++; seen.add(y); }
       if (NC.has(y) && !vb(y) && !pl(y) && !N(q)) { let j = i - 1; while (j >= 0 && (N(w[j]) || isA(w[j]))) j--; if (!DET.has(w[j]) && !NUM.has(w[j])) bare++; }                      // artiklsiz birlikdagi ot
-      if (p && (pl(p) && p !== 'sales' && (N(y) || isA(y)) && !vb(y) || UNC.has(p) && isA(y)) && !/^(and|or)$/.test(q || '') && !/^(what|which|how|many|whose)$/.test(w[i - 2] || '')) jun++;       // "goods other countries"
+      if (p && (pl(p) && p !== 'sales' && (N(y) || isA(y)) && !vb(y) || UNC.has(p) && isA(y) || REL.test(p) && (pl(y) || UNC.has(y))) && !/^(and|or)$/.test(q || '') && !/^(what|which|how|many|whose)$/.test(w[i - 2] || '')) jun++;       // "goods other countries"
       run = DET.has(y) || PREP.has(y) || CONJ.has(y) || BE.has(y) || GLUE.test(y) ? 0 : run + 1; max = Math.max(max, run); });
     const g = (z.g + w.filter(x => /^(minus|plus|again|using|used)$/.test(x)).length) / n, f = [g, z.s ? 1 : 0, z.k, 5 * bare / n, 5 * dup / n, jun, HEAD.test(w[0]) ? 1 : 0, Math.min(n, 12) / 12, w.filter(y => SMALL.test(y)).length / n, /ing$/.test(w[0]) ? 1 : 0];
     const named = tm.every((y, i) => w[i] === y) && /^(is|are|mean|means|was|shows|happens)$/.test(w[tm.length] || '');
     // haqiqiy bog'lovchi so'zlar ulushi ("people", "another", "not" gapni bog'lamaydi). Beshtadan bittasi ham bo'lmasa – so'zlar qatori
-    const tie = (w.filter(x => (LINK.has(x) && x !== 'not') || PREP.has(x) || CONJ.has(x) || (DET.has(x) && x !== 'one' && (x !== 'another' || z.s)) || (SUBJ.has(x) && !/^(people|one|others)$/.test(x)) || BE.has(x) || isM(x) || /^(to|has|have|had|minus|plus|using|used)$/.test(x)).length) / n;
+    const tie = (w.filter((x, i, L) => (LINK.has(x) && x !== 'not') || PREP.has(x) || CONJ.has(x) || (DET.has(x) && x !== 'one' && (x !== 'another' || z.s)) || (SUBJ.has(x) && !/^some(one|body)$/.test(x) && !(x === 'you' && L[i - 1] === 'thank') && !/^(people|one|others)$/.test(x)) || BE.has(x) || isM(x) || /^(to|has|have|had|minus|plus|using|used)$|\w's$/.test(x)).length) / n;
     const whole = z.s > 0 && /^(when|if|how|where)$/.test(w[0]) && n <= 7;     // "when two companies become one company"
     // yozib kiritilganda vergul bilan sanalgan bo'laklar: "loan, from a bank, to buy a house"
     const seg = text.split(/[,;]+/).filter(x => /[a-z]/i.test(x)), sums = / (and|or) /.test(seg[seg.length - 1] || '') && seg.slice(1, -1).every(x => x.trim().split(/\s+/).length < 3), cut = !sums && seg.length > 2 && n / seg.length <= 4 && !HEAD.test(w[0]) && !w.some(x => /^(is|are|means|mean|such|like|example)$/.test(x));
-    const no = !named && (cut || (n < 4 ? n === 3 && !tie && !z.s && !(z.b && verb(w[0]) === 2) : tie < 0.2 && !(z.s && n <= 6 && (NUM.has(w[0]) || whole)) && !(tie && /ing$/.test(w[0]))));
+    // "borrow money bank", "find place office": fe'l + ikki ot, orasida "from / for / to" yo'q. "increase company value" – qo'shma ot
+    const back = /^(again|back|away|together|abroad|alone|well|later|\w+ly)$/.test(w[n - 1]) && w[n - 1] !== 'friendly', noun = x => N(x) || !(/\w\wly$/.test(x) || DET.has(x) || NUM.has(x) || V.has(x) || isA(x) || ADV.has(x) || LINK.has(x) || PREP.has(x) || SUBJ.has(x) || MORE.has(x) || /thing$/.test(x));
+    const vnn = n < 5 && !tie && !back && verb(w[0]) > 0 && !/ing$/.test(w[0]) && w.slice(1).filter(noun).length > 1 && !/^(company|waste|market|sales|customer|product|business|bank)$/.test(w[1]);
+    const act = n === 4 && back && !jun && verb(w[0]) > 0;     // "use waste materials again"
+    const no = !named && !act && (vnn || (n === 4 && jun && tie <= 0.25) || cut || (n < 4 ? n === 3 && !tie && (jun > 0 || w.filter((x, i) => noun(x) && (i || !/ing$/.test(x))).length > 1) && (jun > 0 || (!z.s && !(z.b && verb(w[0]) === 2))) : tie < 0.2 && !(z.s && n <= 6 && (NUM.has(w[0]) || whole)) && !(tie && /ing$/.test(w[0]))));
     const enu = !no && (/\b(such as|like|for example|including|and other)\b/.test(w.join(' ')) || (sums && seg.length > 2));     // misollar sanalgan ta'rif
-    const ok = enu || !no && (n < 4 || named || whole || (tie && !dup && !jun && !z.k && /ing$/.test(w[0])) || (n === 4 && tie >= 0.25)
+    const ok = enu || !no && (act || n < 4 || named || whole || (tie && !dup && !jun && !z.k && /ing$/.test(w[0])) || (n === 4 && tie >= 0.25 && !jun)
       || (!dup && !jun && !z.k && max <= 2 && g >= 0.2 && (f[3] <= 0.9 || g >= 0.4)) || (z.s > 0 && g >= 0.22 && !jun && !z.k) || (z.s > 0 && !dup && !z.k && n <= 7 && n / (z.s + z.b) <= 6));
-    return { f, ok, no, enu };
+    return { f, ok, no, enu: enu || (n === 3 && !no) };
   }
   return { check, verb, agent, shape, frag };
 })();
