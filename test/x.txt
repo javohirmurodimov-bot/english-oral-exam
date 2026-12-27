@@ -1,0 +1,97 @@
+0.0|iqtisodiyot bu odamlar boylik va resurslarni qanday ishlab chiqarishi taqsimlashi almashishi va iste'mol qilishini o'rganuvchi ilm
+0.1|sodda qilib aytsak iqtisodiyot pul mol va xizmatlar jamiyatda qanday aylanishini va cheklangan manbalar qanday ishlatilishini aniqlaydi
+0.3|bozor iqtisodiyotida narxlar ishlab chiqarish va taqsimlash talab va taklif bilan erkin bozor qoidalari asosida boshqariladi
+0.4|buyruqbozlik iqtisodiyotida hamma iqtisodiy qarorlarni va resurslarni davlat yoki markaziy hokimiyat belgilaydi
+0.5|aralash iqtisodiyot bozor erkinligi bilan davlat nazorati yoki ijtimoiy kafolatlarni birlashtiradi hozirgi davlatlarning ko'pi shunday ishlaydi
+0.7|mikroiqtisodiyot alohida xaridorlar oilalar va kompaniyalarning qarorlarini va bozordagi munosabatlarini o'rganadi
+0.8|makroiqtisodiyot butun iqtisodga tegishli narsalarni masalan inflyatsiya ishsizlik yalpi ichki mahsulot iqtisodiy o'sish va soliqlarni o'rganadi
+1.0|korxonalar mahsulot va xizmat berib ish joylari ochib va daromad keltirib iqtisodiyotda katta rol o'ynaydi
+1.1|biznesning asosiy maqsadi xaridorlarning ehtiyojini qondirish va foyda ko'rish
+1.3|yakka tadbirkorlik bitta odamga tegishli bo'ladi uni ochish oson lekin javobgarligi cheklanmagan
+1.4|sherikchilikda ikki yoki undan ko'p odam egalikni va mas'uliyatni bo'lib oladi
+1.5|korporatsiyalar esa alohida yuridik shaxs bo'lib egalarining yoki aksiyadorlarning javobgarligini cheklab qo'yadi
+1.7|birlamchi sektorga xomashyo olish kiradi masalan fermerlik va kon qazish ikkilamchi sektor ishlab chiqarish bilan uchlamchi sektor esa savdo bank va tibbiyot kabi xizmatlar bilan shug'ullanadi
+1.10|marketing bo'limi mahsulotni reklama qilish va mijozlarning xohishini tushunish bilan shug'ullanadi
+1.12|moliya bo'limi kompaniyaning pullari byudjeti va moliyaviy hisobotlariga javob beradi
+1.13|kadrlar bo'limi ishchilarni ishga oladi ular bilan munosabatlar va ularni o'qitish bilan shug'ullanadi
+2.0|deril vinsenti chikagodagi eisenhart games degan pinbol avtomatlari ishlab chiqaradigan kompaniyada ishlaydi
+2.1|amerikada video o'yinlar mashhur bo'lib ketgani uchun kompaniya pinbol mashinalarini yaqin sharqqa sotishni boshladi
+2.2|hozir ular o'sayotgan shu bozorning 35 foiziga ega
+2.4|birinchidan u xaridorlarni tekshirish va kompaniyani pul ololmay qolishdan saqlash uchun kredit agentligi xizmatidan foydalanishni o'rgandi
+2.5|ikkinchidan kompaniyalar moslashuvchan bo'lib mahsulotini mahalliy talabga moslashtirishi kerakligini bilib oldi
+2.6|yaqin sharqda imij sifat va xizmat narxdan ko'ra muhimroq
+2.7|uchinchidan vinsenti eksportchilarga birdan hamma joyda sotishdan ko'ra bitta bozorga diqqat qaratishni tavsiya qiladi
+3.0|biznes model kompaniya qanday ishlashini qanday pul topishini va mijozlarga qanday qiymat yaratishini tushuntiradi
+3.3|eng ko'p tarqalgan modellardan biri b2c bunda bizneslar to'g'ridan to'g'ri oddiy xaridorlarga sotadi
+3.5|boshqasi b2b modeli bunda kompaniyalar o'z mahsulot yoki xizmatini boshqa kompaniyalarga sotadi masalan dasturiy ta'minot firmalari korporatsiyalarga sotadi
+3.7|u oddiy mahsulotni tekinga beradi lekin qo'shimcha imkoniyatlar uchun pul oladi
+3.9|yana biri obuna modeli mijozlar xizmatdan foydalanish uchun har oy yoki har yili to'lov qiladi masalan spotify yoki sport zal
+3.10|franshiza modelida franchayzer boshqalarga to'lov yoki royalti evaziga o'z brendi va tizimidan foydalanishga ruxsat beradi
+3.13|ayrim kompaniyalar platforma modelidan foydalanib xaridor bilan sotuvchini bog'laydi masalan uber va airbnb
+4.0|2017 yildan boshlab o'zbekistonda iqtisodiyotni zamonaviylashtirish va bozor modeliga to'liq o'tish uchun katta islohotlar qilinmoqda
+4.1|bu islohotlarga valyuta kursini erkin qilish davlat nazoratini kamaytirish soliqlarni isloh qilish biznes uchun qoidalarni osonlashtirish va chet el investitsiyasini jalb qilish kiradi
+4.2|islohotlarning bir maqsadi iqtisodiyotda xususiy sektor ulushini ko'paytirish
+4.3|hukumat 2027 yilga borib xususiy sektor yaimning 80 foizini va eksportning 60 foizini tashkil qilishini reja qilgan
+4.6|kuzatuvlarga ko'ra biznesning ishonchi oshib bormoqda
+5.0|iqtisodiyot doim bir xil tezlikda o'smaydi
+5.2|bu sikllar iqtisodiy faollikning vaqt o'tishi bilan kengayib va qisqarib turishidir
+5.3|iqtisodchilar biznes siklini odatda to'rtta bosqichga ajratadi kengayish cho'qqi pasayish ya'ni retsessiya va eng past nuqta
+5.4|kengayish vaqtida iqtisodiyot o'sadi yaim ko'payadi ish bilan bandlik oshadi iste'molchilarning ishonchi ortadi va kompaniyalar ko'proq investitsiya qiladi
+5.5|cho'qqi bu iqtisodiyot sekinlashishidan oldingi eng baland nuqta
+5.7|bu davrda yaim tushadi ishsizlik oshadi va odamlar kam pul sarflaydi
+5.8|eng past nuqtadan keyin iqtisodiyot qayta tiklana boshlaydi
+5.14|masalan inqiroz paytida davlat talabni oshirish uchun xarajatlarni ko'paytirishi yoki soliqlarni pasaytirishi mumkin
+6.1|autsorsing bu kompaniya ichida ishchilar qilishi mumkin bo'lgan ishni bajarish uchun tashqaridan firma yoki odam yollash
+6.3|kompaniyalar autsorsing qilishining asosiy sababi xarajatni kamaytirish
+6.4|masalan ba'zi davlatlarda ishchi kuchi rivojlangan mamlakatlarnikidan ancha arzon
+6.6|bundan tashqari autsorsing kompaniyalarga boshqa ishlarni mutaxassislarga berib o'zi eng yaxshi qiladigan ishiga e'tibor berishga yordam beradi
+6.8|offshoring bu ishni boshqa davlatga berish ko'pincha arzon ishchi kuchi uchun
+6.9|onshoring esa ishni shu davlatning ichidagi boshqa kompaniyaga berishdir
+6.12|maxsus kompaniyalar ishni ichki xodimlardan ko'ra tez va sifatli bajarishi mumkin ayniqsa it va logistika sohasida
+7.0|zararsizlik tahlili foyda ham zarar ham qilmasdan hamma xarajatlarni yopish uchun qancha savdo kerakligini aniqlab beradi
+7.1|zararsizlik nuqtasi bu umumiy daromad umumiy xarajatga teng bo'lgan savdo darajasi
+7.3|zararsizlik tahlilida ikki xil asosiy xarajat bor doimiy xarajatlar ishlab chiqarish hajmiga qaramasdan o'zgarmaydi masalan ijara va oylik
+7.4|o'zgaruvchan xarajatlar ishlab chiqarish hajmiga qarab o'zgaradi masalan materiallar va ishchi kuchi
+7.6|daromadlar haqidagi hisobot kompaniyaning ma'lum muddatdagi tushumi va xarajatlarini jamlab sof foyda yoki zararni ko'rsatadi
+7.9|yalpi foyda bu savdodan mahsulot tannarxini ayirgani
+7.13|sof foyda barcha xarajatlar va soliqlar to'langandan keyin qolgan oxirgi foyda
+8.0|olimlar qafasga beshta maymunni joylashtirishdi
+8.1|ular narvonning ustiga banan osishdi
+8.2|maymun narvonga chiqishi bilan ustidan sovuq suv quyilgan shuning uchun guruh tezda bananni olishga urinmay qo'ydi
+8.3|keyin olimlar sovuq suvni o'chirib beshta maymundan bittasini almashtirishdi
+8.4|yangi maymun narvonga chiqmoqchi bo'lganda qolganlari uni tezda pastga tortib yaxshilab urishdi
+8.8|tajribadagi maymunlarga o'xshab har bir madaniyat va tashkilotning yozilmagan qoidalari bor
+8.11|ko'p kompaniyalarda yozilmagan qoida shuki uzoq vaqt ishlash natijadan muhimroq
+8.14|erta ketmoqchi bo'lgan xodimlar endi ofisida chiroqni tuni bilan yoqib qoldirib ketadi
+9.0|ta'lim sohasi butun dunyoda tez rivojlanayotgan soha bo'lib o'qituvchilikdan boshqa ko'p ish imkoniyatlarini beradi
+9.1|ta'lim biznesiga maktab universitet o'quv markazlari onlayn platformalar nashriyotlar va ta'lim dasturlarini yaratadigan texnologiya kompaniyalari kiradi
+9.4|onlayn o'qish va ta'lim texnologiyalari sohani o'zgartirib yubordi ayniqsa kovid pandemiyasidan keyin
+9.6|bu sohada kasb qurish uchun ta'lim tendensiyalarini ham biznes qoidalarini ham tushunish kerak
+9.7|tanish orttirish doim o'rganish va stajirovka yoki volontyorlik orqali tajriba yig'ish foyda beradi
+10.0|oliy ta'lim kelajakdagi yetakchi va mutaxassislarni tayyorlashda katta rol o'ynaydi
+10.1|dunyo bo'ylab universitetlar va biznes maktablar eng yaxshi ta'lim berish iqtidorli talabalarni jalb qilish va yaxshi obro' uchun raqobat qiladi
+10.3|ular san'at fan muhandislik va biznes kabi ko'p yo'nalishlarni taklif etadi
+10.7|kuchli universitet va biznes maktabda o'qish yaxshiroq ish topish foydali tanishlar va xalqaro kompaniyalarga kirish imkonini beradi
+10.8|lekin bu yerda o'qish puli va yashash juda qimmat shuning uchun ko'p talabalar grant yoki moliyaviy yordam qidiradi
+11.0|biznes etikasi kompaniyaning xatti harakati qarorlari va dunyo bilan munosabatini boshqaradigan axloqiy qoidalar va tamoyillardir
+11.1|zamonaviy kompaniyalar faqat foyda ko'rishi emas balki xodimlar mijozlar ta'minotchilar va tabiat oldida mas'uliyatli bo'lishi kerak
+11.2|axloqiy standartlarga rostgo'y reklama ishchilarga adolatli munosabat mijozlar ma'lumotlarini himoyalash va korrupsiya yoki pora olmaslik kiradi
+11.4|lekin axloqiy muammolar tez tez bo'lib turadi
+11.6|bugungi xaridorlar bu masalalarni yaxshi biladi va axloqli hamda ekologik brendlarning mahsulotini olishni yoqtiradi
+11.7|oxir oqibat yaxshi biznes etikasi uzoq muddatli ishonch yaratadi kompaniyaning nomini himoya qiladi va sog'lom ish muhitini yaratadi
+12.1|maktab 1996 yilda suriyalik saudiyalik tadbirkor va homiy vafiq saidning katta xayriyasi bilan ochilgan
+12.3|maktab oksfordning markazida joylashgan binosi zamonaviy atrofidagi tarixiy kollejlardan juda farq qiladi
+12.5|maktab bir yillik kunduzgi mba executive mba moliyaviy iqtisodiyot bo'yicha magistratura va har xil diplom dasturlarini taklif qiladi
+12.7|talabalar siyosat iqtisodiyot falsafa va texnologiya kabi turli fanlarni birga o'rganishi mumkin
+13.0|hozirgi raqamli dunyoda ijtimoiy tarmoqlardagi marketing mijozlar bilan aloqa qilish brendni reklama qilish va savdoni ko'paytirish uchun eng kuchli vositalardan biri
+13.1|u keng yoki maqsadli auditoriyaga yetish uchun facebook instagram twitter tiktok linkedin kabi platformalardan foydalanishni bildiradi
+13.2|ijtimoiy tarmoq marketingining asosiy maqsadi brendni tanitish saytga ko'proq odam olib kelish va mijozlarni faollashtirish
+13.3|faollik bu odamlar postlarga qanday munosabat bildirishi layk bosishi izoh qoldirishi ulashishi yoki havolani bosishi
+13.6|video kontent ayniqsa qisqa videolar tiktok instagram va yutub shortsda juda yaxshi ishlaydi
+13.8|bunda ijtimoiy tarmoqda katta va sodiq obunachilari bor mashhur odamlar bilan hamkorlik qilinadi
+14.0|do'konlar ijtimoiy tarmoq marketingi orqali xaridorlar bilan aloqa qilishning yangi yo'lini topishdi
+14.1|internetdan biror narsa sotib olsangiz saytlar profilingizni kuzatib sizga o'xshash narsalarni taklif qiladi
+14.2|lekin oddiy do'kondan xarid qilsangiz do'kon odatda kimligingizni bilmaydi
+14.5|bu kompaniyalarga odamlar nimani yoqtirishini kuzatishga doimiy mijozlarni tanishga va ularga maxsus chegirma yuborishga yordam beradi
+14.6|buning o'rniga foydalanuvchilar joylashuvini do'stlariga yuborishi ball yig'ishi va sovg'alar yutishi mumkin
+14.10|shuning uchun haqiqiy do'konlar va ijtimoiy tarmoqlar hozir ko'proq xaridor jalb qilish uchun birga ishlayapti

@@ -1,0 +1,119 @@
+0|wrong|international trade is very bad for people it destroys small shops people lose their jobs and we do not need foreign things i do not like it at all
+0|wrong|my favourite season is spring because the weather is warm and there are many flowers i like to walk in the park with my friends and listen to music
+0|part|it is good because there are more products
+0|wrong|the advantages of international trade are very big and very important for all countries of the world international trade has a lot of advantages and i can say many advantages
+1|wrong|countries sell their products to other countries because they want to earn money and they have too many goods at home it makes the country rich
+1|part|because foreign goods are cheaper
+2|wrong|exporters have no problems because it is very easy to sell goods abroad they get a lot of money and they are always happy and successful
+2|part|i think it is difficult because they do not know the language
+3|part|international companies have more money
+3|wrong|local businesses are situated in our city they work from nine to six and they are closed on sunday my uncle has a local business and he is a kind man
+4|part|yes i think the government should protect them
+5|wrong|a business is not successful for a long time and people always close it i do not know the factors but i think success is a good thing for everyone
+5|part|the most important factor is the quality
+6|part|it depends on the person because people are different
+7|part|they should make good advertisements
+7|wrong|companies have competitors and competitors are bad people we must not talk with competitors and we should close their shops
+8|part|i know small businesses and big businesses
+8|wrong|there are many types of weather for example sunny rainy and cloudy and there are also types of cars and phones
+9|part|yes i would like to start my own business
+10|wrong|exchange rate is the percentage of money that a bank takes when you borrow money from it for example twenty percent every year
+10|part|it is about money and dollars
+11|wrong|exporters should monitor their workers because workers can be lazy and come to work late the boss must watch them with cameras
+12|part|the company can lose money
+13|part|because they work in many countries
+14|part|it is easy to travel with one currency
+14|wrong|a common currency is a thing that you can put in your pocket coins are heavy and paper money is light i prefer a bank card
+15|wrong|current assets are debts that a company must pay in one year and long term assets are debts that it must pay in five or ten years
+15|part|current assets are cash and other money
+16|part|it helps to control money
+17|part|they can have debts
+18|part|because the company needs money for salaries
+19|wrong|they should pay their suppliers earlier buy more stock give customers more time to pay and spend more money on new offices
+19|part|they can reduce their costs
+20|part|because the bank wants its money back
+21|part|the insurance company pays money after a fire
+22|part|yes because high risk can give high profit
+23|part|i can spend less on restaurants
+23|wrong|if my income decreases i will be very sad and i will look for a better job maybe i will go to another country and work there
+24|part|i can buy energy saving lamps
+25|wrong|revenue and profit are the same thing they both mean money that people have in their pocket and use every day for shopping
+25|wrong|profit is all the money from sales before costs and revenue is the money that is left after you pay all the costs and taxes
+25|part|revenue is all the money from sales
+26|part|to know how much money they spend
+27|part|profit is the best indicator
+28|part|they should reduce costs
+29|part|i think long term growth is more important
+30|part|name and phone number
+30|wrong|a cv is a new car model it has four wheels and a strong engine and it is very expensive but many people want to buy it
+31|part|they should wear good clothes
+32|part|english is very important today
+33|part|you must work hard
+34|part|they can take courses
+35|part|he must be a leader
+36|part|you are your own boss but it is risky
+37|part|it can have debts
+38|part|because they do not have enough money
+39|part|he is not afraid of risk
+40|part|it is the rules of the company
+40|wrong|corporate culture is theatre museum and music in the country people go to concerts and see pictures there in their free time
+41|part|because they keep people safe
+42|part|a big light office
+43|part|people work better
+44|part|yes because decisions are faster
+45|part|because the brand is already famous
+46|part|he must give training
+47|part|no there is no guarantee
+48|wrong|franchising is when you borrow money from a bank and pay it back every month with interest for example for a flat or a car
+48|part|it is a type of business with a famous brand
+49|part|there is less risk
+50|part|i read the agenda
+51|part|he controls the time
+51|wrong|the chairperson makes chairs and tables in a factory he cuts wood and paints it and then sells it in a furniture shop
+52|part|it should start on time
+53|part|they should listen to each other
+54|part|no because it takes a lot of time
+55|part|it helps to sell more
+56|part|it must be short
+57|part|people see ads on instagram
+58|part|because people have different needs
+59|part|yes because people remember emotions
+60|part|they should use facts
+61|part|people understand better with pictures
+62|part|they speak too fast
+63|part|introduction main part and conclusion
+64|part|he can ask questions
+65|part|it is moral rules
+66|part|because people trust honest companies
+67|part|they should punish people
+68|part|yes the law should protect them
+69|part|yes because customers trust them
+70|part|you should be polite
+71|part|partners lose trust
+72|part|you can see the person
+72|wrong|i like watching video clips on my phone in the evening my favourite singer has many videos and millions of people watch them
+73|part|because it makes a good impression
+74|part|they should say sorry
+74|wrong|they should not listen to the customer they should shout at him and tell him that he is wrong and ask him to leave the shop
+75|part|it is about helping society
+76|part|they can recycle
+77|part|yes because it helps poor people
+78|part|yes because factories pollute the air
+79|part|they can save energy
+80|part|polite and friendly staff
+81|part|they can give discounts
+82|part|it helps to improve the service
+83|part|because there is a lot of competition
+84|part|yes because old customers buy more
+85|part|it is transport of goods
+85|wrong|logistics is the science of correct thinking it helps to win arguments and solve puzzles philosophers in ancient greece studied it
+86|part|goods must go to other countries
+87|part|goods can be late
+88|part|they can plan better routes
+89|part|robots work faster
+90|part|it protects the product
+91|part|plastic bottles and boxes
+92|part|yes toys in plastic
+93|part|it is anger
+93|wrong|wrap rage is a kind of music it is very fast and loud young people dance to it in clubs at the weekend
+94|part|hard plastic

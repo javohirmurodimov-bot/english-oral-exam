@@ -1,0 +1,185 @@
+0|It is when the government makes trade with other countries easier, for example it cuts customs duties.
+1|This is the area of selling our goods to other countries.
+3|It is one special thing about your product that rivals do not have.
+5|They show how big something is: how long, how wide and how high.
+6|It happens when a country buys more from abroad than it sells.
+7|It is when somebody buys something and somebody sells it, for example when you pay in a shop.
+8|Several countries become closer, open their borders for trade and work like one market.
+9|It means to give an idea and ask others what they think about it.
+11|These are abilities that help a person to open and run his own company, for example taking risks and leading people.
+12|A person who has bought a part of a company and gets some of its profit.
+13|It shows how many percent of all sales in the market one company has.
+14|A smaller company that belongs to a bigger one, the parent company.
+15|It is when a firm grows, for example it opens new shops or starts to work in other cities.
+16|A person or a shop that sells things to ordinary people in small amounts.
+17|It is a big plan of the company, where it wants to be after five or ten years and how to get there.
+18|A company which makes products in a factory, usually many of them.
+19|The main office of a company, where the directors sit.
+20|It is when the money of a country becomes cheaper than other currencies.
+21|When a price or a rate goes up and down all the time.
+22|How much of one money you must give to get another money, for example dollar and soum.
+23|It is when you change something into another form, for example dollars into euros.
+24|It is a place where people and banks buy and sell currencies.
+25|A big company that works in many countries, like Coca-Cola.
+26|It is when the national money becomes stronger and costs more than before.
+27|Something that does not change quickly and stays the same.
+28|It means how much money a company can lose because of some risk.
+29|To become less or smaller, for example when sales go down.
+30|Everything valuable that a company has, like buildings, cars and money.
+31|Cash and other things that you can turn into money very fast.
+32|Money that you should pay back but you have not paid it yet.
+33|The part of profit that is not given to the owners, the company keeps it for the future.
+34|All the money that a company must pay to others, for example loans.
+35|It is the money a company earns from its main work before it pays interest and taxes.
+36|All the products and materials which a company has in its warehouse.
+37|All money that comes to the company when it sells its goods.
+38|It is a loan from a bank to buy a house, and you pay it for many years.
+39|It is what is left from sales after you take away the cost of making the product.
+40|When a bank checks if a person can give the money back or not.
+41|It is money that you took from somebody and must return.
+42|It is a promise of an insurance company to pay if something bad happens, like a fire.
+43|The money which stays in the company after it pays all its expenses.
+44|It means to find dangers for the business and do something to make them smaller.
+45|A company that collects information about how people and firms pay their debts.
+46|It is a score that shows if somebody pays his loans well.
+47|When a company spends more than it earns.
+48|It is when you must pay some money by law, for example a debt.
+49|The process of finding and buying the things that a company needs.
+50|A person or a company that gives other companies the goods they need.
+51|When something breaks the way of goods from the producer to the customer, for example war or bad weather.
+52|A company which buys a lot of goods from the factory and sells them to shops.
+53|It means to control how many goods are in the warehouse, not too many and not too few.
+54|Natural things like cotton, oil or wood that we use to make products.
+55|It is a system of warehouses, transport and shops that takes goods to the buyers.
+56|When a company pays another company to do some of its work, for example cleaning or IT.
+57|A big building where goods are kept before they go to the shops.
+58|The percent of sales money that stays after the cost of the goods.
+59|Money that a company spends every day to work, for example rent and salaries.
+60|The money you need to make or buy something.
+61|The money that stays after all costs and taxes are paid.
+62|Money that people and companies must pay to the government.
+63|It shows how much profit you got compared with the money you put in.
+64|Money that you spend on something, for example rent, food or transport.
+65|A plan about how much money the company will earn and spend in the future.
+66|All the money that a company gets from sales during a year.
+67|Diplomas and certificates that show you can do a job.
+68|Extra things you get from your job besides salary, for example health insurance or a car.
+69|Skills that you can use in different jobs, for example communication.
+70|Something that you must do because it is your job or duty.
+71|When you go up at work and get better positions during your life.
+72|To send your CV and a letter to a company because you want to work there.
+73|All the steps of finding a new worker, from the advertisement to the interview and choosing.
+74|When a person stops working because he is old, usually after sixty.
+75|People who were chosen from all applicants to come to the interview.
+76|When a company tries to keep its good workers so that they do not leave.
+77|Money that investors give to young companies that are risky but can grow fast.
+78|To put your company on the official list of the government so that you can work legally.
+79|When a company enters a new market and gets customers there.
+80|One person who owns his business and works for himself.
+81|It is the chance that a person who opens a business can lose his money.
+82|When two sides talk to each other to find an agreement, for example about the price.
+83|Documents that the government wants from you, forms and licences.
+84|When two companies join and become one.
+85|Money that a company takes from a bank and must return with interest.
+86|When one company buys another company.
+87|The levels in a company, who is the boss of whom, from director to simple workers.
+88|Rules about what clothes people must wear at work.
+89|The things that a company believes in, for example honesty and respect.
+90|The top manager of a company who makes the most important decisions.
+91|When workers love their job, care about the company and want to do their best.
+92|A person who works together with you on one project.
+93|When people of different age, nationality and gender work in one company.
+94|A task that your teacher or boss gives you to do.
+95|It studies how people act and work in groups inside a company.
+96|A student who works in a company for a short time to get experience.
+97|A contract between the franchisor and the franchisee with all the rules and payments.
+98|The company that owns the brand and allows others to use it for money.
+99|When people see a logo or a colour and immediately know which company it is.
+100|A person who buys the right to open a business with a famous name.
+101|The right to be the only one who can sell the brand in one city or region.
+102|To get money from a bank which you will pay back later.
+103|Money that you pay to use a famous brand and its system.
+104|Money that you pay to a person or company for managing your business.
+105|When you copy a successful business and open the same one in another place.
+106|To look for a building or an office for your business.
+107|A list of questions that people will talk about at a meeting.
+108|To talk and spend time with other people in a friendly way.
+109|A list of tasks after the meeting, who must do what and when.
+110|An idea that you offer to other people.
+111|When you help two sides to stop arguing and find a solution.
+112|A way of doing something or solving a problem.
+113|Everything that is said and done during a meeting.
+114|To stop somebody from working, for example by making noise.
+115|When the whole group makes a decision together, not one person.
+116|To be the person who controls and is responsible for something.
+117|To divide customers into groups, for example by age or income.
+118|How many people know about a brand.
+119|How much people can buy with the money they have.
+120|The group of people for whom the company makes its product.
+121|What place a brand has in people's minds compared with other brands.
+122|A number of advertisements and events that help to sell a product.
+123|When people tell their friends about a good product and it is free advertising.
+124|The thing that makes your product different and better than all others.
+125|The person who really uses the product at the end.
+126|A talk where you try to make people agree with you or buy something.
+127|Things that you see or notice when you watch carefully.
+128|When listeners are interested, listen to you and take part in your presentation.
+129|Extra pages at the end of a book or report with additional information.
+130|Facts and numbers that prove your idea is true.
+131|The way a person behaves, for example at work.
+132|The main idea that you want people to remember after your speech.
+133|When a company sends the same letter with advertising to many people.
+134|Information shown as a picture, chart or graph.
+135|When you decide how good or bad something is.
+136|A feeling when something makes you a little angry.
+137|When you have enough skills and knowledge to do your work well.
+138|The bad feeling when you want to do something but you cannot.
+139|The feeling when you want to say thank you to somebody.
+140|When a problem becomes bigger and more serious, or you give it to your boss.
+141|The person who had your job before you.
+142|To make somebody believe you or do what you want by giving good reasons.
+143|How much work a person has to do.
+144|A meeting where your boss tells you how well you worked this year.
+145|When somebody is not polite and speaks badly to people.
+146|How much harm a person or a company does to nature.
+147|When we make new things from old paper, glass and plastic.
+148|When we develop the economy but do not destroy nature, so our children can also live well.
+149|To make the company worth more so that people who own its shares get more money.
+150|Buying materials only from suppliers who treat workers well and do not harm nature.
+151|To try very hard to reach something.
+152|How a company or a project changes the life of people, good or bad.
+153|Planning, organising and controlling the work of people in a company.
+154|Gases from cars and factories that make our planet warmer.
+155|To keep something in good condition or at the same level.
+156|When your client tells another person to buy from you.
+157|When the same customers buy from you again and again.
+158|People who come back to your shop and buy one more time.
+159|To send goods to the buyer by truck, train or plane.
+160|To listen to unhappy customers and solve their problem.
+161|To give the money back when a customer returns a product.
+162|To ask a company to send you some goods, for example online or by phone.
+163|To phone somebody who called you before when you were busy.
+164|A question about a product or price that you ask a company.
+165|How good the service is, how well the staff help the customers.
+166|Organising the transport of goods for other companies, usually between countries.
+167|To call or write to somebody many times because he has not paid or done something.
+168|How many goods you can put in a warehouse.
+169|The money you still must pay to the company.
+170|When the officers at the border check the papers and goods and let them into the country.
+171|When something is not paid or done on time.
+172|The day when the goods must come to the customer.
+173|A document that shows what you bought and how much you must pay.
+174|When goods go back from the customer to the shop or factory, for example if they are broken.
+175|To take money from your bank account or a cash machine.
+176|A small group of people who tell the company what they think about its product.
+177|To communicate or work with another person, department or system.
+178|When you do or say something specially to make a person angry.
+179|Very strong anger that you cannot control.
+180|Something that is not easily damaged, for example by water.
+181|Something that breaks down in nature by itself and does not harm it.
+182|To throw away something that you do not need.
+183|Dirty water from factories that goes into rivers.
+184|The skin of fruit and vegetables that you cut off, for example from potatoes.
+2|The government does not let too many foreign goods come into the country, for example with taxes or quotas.
+4|Companies from different countries which work together to make and deliver products.
+10|A person who has an idea, opens his own business and takes risks to earn money.

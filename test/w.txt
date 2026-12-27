@@ -1,0 +1,185 @@
+0|it is when the government removes taxes and limits so countries can trade more freely|trade liberalization means making international trade easier by cutting tariffs and other barriers
+1|it is the area of business where companies sell their products abroad|the part of the economy that deals with selling goods to foreign countries
+2|these are rules that limit how many foreign goods can come into the country|when the government stops or reduces products coming from abroad for example with quotas and high taxes
+3|it is the thing that makes your product different from other products on the market|usp is unique selling point it means a special quality that your competitors do not have
+4|it is a system of companies in different countries that work together to produce and deliver goods|suppliers factories and transport companies around the world which are connected and bring products to customers
+5|it is the size of something for example how long wide or heavy it is|numbers that show the length height or weight of an object
+6|it is when a country buys more from other countries than it sells to them|a situation where imports are bigger than exports
+7|it is when you buy or sell something and money is paid|a business deal between a buyer and a seller where they exchange money for goods
+8|it is when countries work closely together and remove trade barriers between them like the european union|countries join their economies and make common rules so that goods and people move freely
+9|it means to give an idea or a plan so other people can think about it|to offer or suggest something for example a new plan at a meeting
+10|a person who starts his own business and takes risks to make money|someone who opens a new company has new ideas and is ready to take financial risk
+11|these are abilities that help you to start and run a business like leadership and taking risks|the skills a businessman needs for example creativity decision making and managing people
+12|a person who owns a part of a company because he bought its shares|someone who has shares in a company and gets dividends from its profit
+13|it is the percentage of sales that one company has in the market|how big part of the total market belongs to one company compared with its competitors
+14|it is a company which is controlled by another bigger company|a smaller firm that belongs to a parent company
+15|it is when a company grows for example opens new shops or enters new markets|making a business bigger by hiring more people selling more products or going to other countries
+16|it is a shop or a person who sells goods directly to customers|a company that sells products in small quantities to the final consumer like a supermarket
+17|it is a long term plan of a company which shows how it will reach its goals|the plan that managers make about the future direction of the whole company
+18|it is a company that makes products in a factory|a firm which produces goods in large numbers using machines
+19|it is the main office of a company where the bosses work|the central building of an organization where important decisions are made
+20|it is when the money of a country loses its value against other currencies|when a currency becomes weaker and you need more of it to buy one dollar
+21|it is when something goes up and down all the time for example prices|frequent changes in the level of prices or exchange rates
+22|it is the price of one currency in another currency for example how many soums you pay for one dollar|the value of one country's money compared with the money of another country
+23|it is changing one thing into another for example dollars into euros|when you exchange money from one currency to a different currency
+24|it is a global market where people and banks buy and sell currencies|the place where different currencies are traded
+25|it is a company that works in many countries like coca cola|a big corporation that has offices and factories in several countries
+26|it is when the value of a currency goes up compared to other currencies|when a country's money becomes stronger against the dollar
+27|it means not changing or moving it stays the same|something that is steady and does not go up and down suddenly
+28|it is how much money a company can lose in a risky situation|the amount of risk that an investor or business has for example when exchange rates change
+29|it means to become smaller or lower for example prices go down|to get less in number or amount
+30|these are things that a company owns and that have value like buildings cars and cash|everything valuable that belongs to a business for example machines money and property
+31|assets that you can quickly turn into cash|money in the bank and other things which can be sold easily and fast to get cash
+32|it is money that you borrowed and still have not paid back|debts which are not paid yet
+33|it is the part of the profit that the company keeps and does not give to shareholders|money left after paying dividends which the business saves to invest in its growth
+34|it is the money that a company owes to others like loans and unpaid bills|all the debts which a business must pay in the future to banks or suppliers
+35|it is the profit from the main business activity before paying interest and tax|money that a company earns from its normal work after operating costs but before taxes
+36|it is all the goods that a shop or company keeps in stock|a list of products and materials which are stored in a warehouse and ready to be sold
+37|it is all the money that a company gets from selling goods or services|total income of a business before expenses are taken away
+38|it is a loan from a bank to buy a house|money that you borrow to buy property and pay back over many years
+39|it is the money left from sales after you take away the cost of making the products|sales revenue minus the cost of goods sold
+40|it is checking if a person or company is able to pay back a loan|when a bank studies your income and credit history before it gives you money
+41|it is money that you owe to someone|money you borrowed from a bank or a friend and must return
+42|it is the protection you get from an insurance company if something bad happens|it shows which risks and losses the insurance company will pay for
+43|it is the money that a company has after it pays all its costs|what a business earns when its income is higher than its expenses
+44|it is finding possible problems and trying to reduce them before they happen|the process when a company identifies analyses and controls dangers to its business
+45|it is an organization that collects information about people's debts and tells banks if they pay on time|a company that checks the credit history of customers and businesses
+46|it is a score that shows how likely a person or company is to pay back a loan|an evaluation of how reliable a borrower is
+47|it is when a company spends more money than it earns|money that a business loses for example because of bad sales or a fire
+48|it is the legal responsibility to pay money to someone|a duty to pay back debts or cover costs
+49|it is the process of buying goods and services that a company needs|finding suppliers agreeing on prices and purchasing materials for the business
+50|it is a company that gives or sells materials and products to other businesses|a firm or person that provides goods which another company needs
+51|it is when something stops or delays the delivery of goods for example a strike or bad weather|a problem in the process of getting materials from suppliers to customers
+52|it is a company that buys goods in big amounts from producers and sells them to shops|a business which sells products in large quantities to retailers not to ordinary customers
+53|it is controlling how many goods a company has in stock so there is not too much or too little|the process of ordering storing and checking products in the warehouse
+54|these are natural things like cotton wood or oil that are used to make products|basic materials that factories need for production before they are processed
+55|it is a system of warehouses transport and shops that brings products to customers|the way goods travel from the producer through dealers and stores to the buyers
+56|it is when a company pays another company to do some of its work|giving part of your business tasks to an outside firm to save money
+57|it is a big building where goods are kept before they are sold|a place for storing products before they are sent to shops
+58|it is gross profit shown as a percentage of sales|the percentage of money that stays from sales after the cost of the products
+59|it is the money that a company spends every day to run the business like rent and salaries|regular costs of running a company such as electricity wages and rent
+60|it is the money that a business has to pay to make or do something|the amount of money you spend on materials salaries or rent
+61|it is the money that is left after all costs and taxes are paid|final profit of a company when you subtract all expenses and tax
+62|it is money that people and companies must pay to the government|payments to the state which are used for schools hospitals and roads
+63|it shows how much profit you get from the money you invested|a percentage that compares what you earned with what you put into a project
+64|it is the money that a company spends on things like rent and salaries|costs that a business pays to operate
+65|it is a prediction of how much money a company will earn and spend in the future|an estimate of future sales costs and profit
+66|it is the total amount of money a company gets from sales in one year|all the sales of a business during a period of time
+67|these are diplomas and certificates which show that you can do a job|exams training and degrees that a person needs for a profession
+68|these are extra things that workers get with their salary for example free lunch and health insurance|things like a company car paid holidays and bonuses that an employer gives in addition to pay
+69|these are skills that you can use in many different jobs like communication|abilities you learned in one job and can take to another job for example teamwork
+70|it is a duty something that you must do as part of your job|when you have to take care of something and answer for the results
+71|it is moving to a better and higher position in your job during your life|growing at work getting promotion more salary and more responsibility
+72|it means to send your cv and ask a company to give you a job|to write an application letter because you want to work in that company
+73|it is how a company finds and chooses new workers|steps of hiring people such as advertising the job reading cvs and having interviews
+74|it is when a person stops working because he is old|the time after about sixty years old when you finish your career and get a pension
+75|these are the best people chosen from all the applicants and they are invited to the interview|a small group of applicants that the company selected for the next stage
+76|it is keeping good workers in the company for a long time|what a company does so that its staff do not leave
+77|it is money that investors give to new companies which have high risk and can grow fast|investment in start ups when investors get a part of the company
+78|it means to put your company on the official government list so that it becomes legal|to give documents to the tax office and officially open your firm
+79|it is entering a new market and starting to sell products there|how deep a product goes into the market or how many people buy it
+80|it is a person who owns and runs his business alone|someone who works for himself and has no partners he gets all the profit and pays all the debts
+81|it is the chance that a businessman can lose his money when he starts a business|the danger of failure that every new business owner takes
+82|it is a discussion between two sides who want to reach an agreement|when people talk about price and conditions to make a deal that is good for both
+83|these are documents and forms that the law or the government needs|formal documents like contracts licences and permits that you must fill in
+84|it is when two companies join and become one company|the combination of two firms into one bigger firm
+85|it is money that a company borrows from a bank and pays back later with interest|credit for businesses which they use to grow or to buy equipment
+86|it is when one company buys another company|taking control of another business by purchasing it
+87|it is the system of levels in a company from the top managers to the ordinary workers|the structure that shows who is the boss and who reports to whom
+88|it is the rules about what clothes you should wear at work|a company rule that says how employees must be dressed for example a suit and tie
+89|these are the main beliefs and principles of a company like honesty and respect|ideas that are important for the company and guide how its people behave
+90|it is the most important manager who leads the whole company|chief executive officer the top boss who makes the main decisions
+91|it is how much workers like their job and want to do their best for the company|when staff are interested in their work and feel connected with the company
+92|it is a person who works together with other people on a project|a partner who helps you to create or do something
+93|it is when people of different nationalities ages and religions work in one company|having men and women from different cultures and backgrounds in the team
+94|it is a task that your teacher or boss gives you|a piece of work you have to do
+95|it is the study of how people behave in a company|how workers and groups act and communicate with each other inside an organization
+96|it is a student who works in a company for a short time to get experience|a young person who learns a job by working for some months often without a salary
+97|it is a contract between the franchisor and the franchisee about using the brand|a legal document which says what the two sides of a franchise must do and pay
+98|it is a company that owns a brand and lets other people use it for money|the owner of the business idea who sells the right to open the same business
+99|it is when people can easily recognize a brand when they see its logo or colors|how many customers know your brand from its name or symbol
+100|it is a person who buys a franchise and runs a business under a famous brand|someone who pays for the right to use another company's name and system
+101|it is the right to sell products in a certain area where no other franchisee can work|permission to do business only in one region or city
+102|it means to get money from a bank and pay it back later|to borrow money for example for your business
+103|it is the money that a franchisee pays to use the brand|payments to the franchisor for the name the training and the support
+104|it is money you pay regularly to somebody who manages your business or property|a monthly payment for management services
+105|it is copying a successful business system and using it in other places|when you repeat the same business idea in another city the same way
+106|it means to look for a building or an office for your business|to find a place where your company can work for example a shop or an office
+107|it is a list of topics that people will discuss at the meeting|a plan of the meeting what we will talk about and in what order
+108|it means to talk and spend time with people in a friendly way|to meet friends or colleagues go out and have fun together
+109|these are tasks that people must do after the meeting|a list of what was decided who will do it and when
+110|it is an idea that you offer to somebody|when you give advice or a plan that other people can accept or not
+111|it is solving a problem between people in a peaceful way|finding an agreement when two people have an argument
+112|it is a way of doing something or solving a problem|a method that you use to do your work
+113|it is everything that happens at a meeting and what people say there|the official record of what was discussed and decided during the meeting
+114|it means to interrupt somebody who is working or sleeping|to make noise or talk to someone so he cannot do his work
+115|it is when the whole team discusses a problem and decides together|making decisions as a group where everyone can say his opinion
+116|it means to be responsible for something and control it|to be the boss or the leader of a group or a project
+117|it is dividing customers into groups by age income or interests|when a company separates the market into parts with similar needs
+118|it is how many people know the brand|when customers remember your company and what it sells
+119|it is how many goods and services people can buy with their money|the ability of customers to buy things it depends on salary and prices
+120|it is the group of people that a company wants to sell its products to|customers who will most likely buy your product for example teenagers
+121|it is how customers see a brand compared with other brands|creating a special place for the brand in the minds of consumers
+122|it is a set of activities to advertise a product and sell more|a plan of advertising on tv in social media and with discounts to attract customers
+123|it is when people tell their friends about a product they like|free advertising when customers recommend a company to each other
+124|it is a special feature that makes a product better than the products of competitors|the reason why people should buy from you and not from other companies
+125|it is the person who really uses the product|the final customer for whom the product is made
+126|it is a talk that tries to make people agree with your idea or buy something|a speech where you use facts and emotions to convince the audience
+127|these are things that you notice when you look carefully|comments or information you get by watching something
+128|it is when listeners are interested and take part in the presentation|how well the speaker keeps the attention of the public for example by asking questions
+129|it is an extra part at the end of a book or a report|additional information such as tables and charts after the main text
+130|these are facts and numbers that prove your idea is true|examples statistics or research which support your argument
+131|it means to organize or carry out something like a survey or a meeting|to do research or an interview also it means how a person behaves
+132|it is the main idea that you want people to remember|the most important information in your speech or advertisement
+133|it is advertising letters that a company sends to many people by post|sending the same advertisement to a lot of customers by email
+134|it is showing information with pictures charts and graphs|when data is presented as a diagram or an image so it is easier to understand
+135|it is checking how good or useful something is|judging the quality or results of somebody's work
+136|it is the feeling when you are a little angry|when something bothers you and makes you irritated
+137|it is the ability to do your job well|having enough knowledge and skills to do something successfully
+138|it is the feeling when you are angry because you can not do something|being upset and disappointed when things do not go as you want
+139|it is the feeling of saying thank you to someone who helped you|being thankful for something good that a person did for you
+140|it means to become more serious or worse|to give a problem to a higher manager because you cannot solve it
+141|it is the person who did your job before you|somebody who was in this position earlier
+142|it is making somebody do or believe something by giving reasons|when you convince another person to agree with you
+143|it is how much work a person has to do|the number of tasks that an employee has
+144|it is a meeting where your boss discusses how well you do your job|an evaluation of an employee's performance usually once a year
+145|it is behaving in a bad way without respect to others|when a person is not polite
+146|it is the effect that people or companies have on nature|how much damage our activities do to the environment for example pollution and waste
+147|it is using old materials like paper and plastic again to make new things|when waste is collected and turned into new products
+148|it is growth that does not harm nature and thinks about future generations|developing the economy today in a way that our children will also have enough resources
+149|it means to make the company more valuable for its owners|to increase profit and the price of shares so that investors get more money
+150|it is buying materials from suppliers who treat workers fairly and do not damage nature|getting products in a responsible and honest way without child labour
+151|it means to try very hard to get something|to make a big effort to reach your goal
+152|it is the effect of a company on people and society|how a business or a project changes the life of the community
+153|it is planning organizing and controlling the work of a company|people who lead the company and make decisions or the process of running a business
+154|these are gases like co2 that cars and factories put into the air|harmful carbon dioxide which comes from burning oil and coal
+155|it means to keep something in good condition|to continue something at the same level for example quality
+156|it is when a customer tells his friends about your company and they become new customers|a recommendation from a happy client to other people
+157|it is when the same customers come back and buy again|sales to clients who already bought from you before
+158|these are people who buy from the same shop again and again|clients who come back because they were satisfied last time
+159|it means to send goods to customers by sea air or road|to deliver products from one place to another
+160|it means to listen to unhappy customers and solve their problems|to answer people who are not satisfied and find a solution for them
+161|it means to give the money back to the customer|when a shop returns your money because the product was bad
+162|it means to ask a company to send you products that you want to buy|to order goods from a supplier or an online shop
+163|it means to phone you back|to call someone who called you earlier when you were busy
+164|it is a question when you want to get information about something|asking a company for details about its products or prices
+165|it is how good the service is for customers|how well a company serves its clients and meets their expectations
+166|it is organizing the transportation of goods from one country to another for other companies|a service when an agent arranges shipping and documents for your cargo
+167|it is contacting somebody many times to get a payment or an answer|when you remind a customer again and again that he must pay the bill
+168|it is how many goods you can store in a warehouse|the maximum space for products in the storage building
+169|it is the money that you still have to pay|part of the bill or loan which is not paid yet
+170|it is getting permission from customs to bring goods into the country|the process when documents and goods are checked at the border and the taxes are paid
+171|it means that something was not paid or done on time|late for example when the deadline for a payment has passed
+172|it is the day when the customer will get the goods|the date when your order must arrive
+173|it is a document that shows what you bought and how much you have to pay|a bill that a seller sends to a buyer for goods or services
+174|it is when products go back from the customer to the company for repair or recycling|the process of returning goods to the seller or manufacturer
+175|it means to take money out of your bank account|to remove something or to stop taking part in an activity
+176|it is a small group of people who give their opinion about a new product|some customers are invited to discuss an idea so the company can do market research
+177|it means to communicate and work with other people or systems|to be connected with someone and exchange information
+178|it is doing or saying something to make a person angry|words or actions which are used to start a fight on purpose
+179|it is very strong anger|when somebody is so angry that he cannot control himself
+180|it means that something is not damaged by water heat or other things|strong against something or a person who does not want to accept changes
+181|it means that something can break down naturally and does not harm nature|material which disappears in the soil by itself with the help of bacteria
+182|it means to throw away something that you do not need|to get rid of rubbish or old things
+183|it is dirty water that comes out of a factory and goes into a river|liquid waste from industry or from the sewage system
+184|it is the skin of fruit and vegetables that we cut off|the outer part of potatoes or apples which you remove before cooking
